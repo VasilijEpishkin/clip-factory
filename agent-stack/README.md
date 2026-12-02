@@ -30,6 +30,7 @@ ln -s ../.agents/skills .claude/skills
 
 - Монтаж: `ffmpeg-skill`, `video-shotcraft`, `anything2explainer`, `earshot`.
 - YouTube: `youtube-agent-skill`.
+- Сюжет и сценарий: `screenwriting-skills`, `writers-room-story-engine`.
 - Исследования и промпты: `last30days-skill`, `prompt-master`, `seedance-2-prompts-search-skill`.
 - Контент и рост: `brag`, `marketingskills`, `no-ai-slop`.
 - Создание материалов: YouMind `create-image`, `create-slides`, `create-video`, `use-youmind-workspace`.
@@ -65,6 +66,6 @@ ln -s ../.agents/skills .claude/skills
 Не включайте в этот репозиторий `cookies.txt`, `.env`, конфиги с ключами,
 OAuth-токены, локальные модели, кэши, рендеры и исходные видеоматериалы.
 Каталог инструментов, MCP, плагинов и способы интеграции с агентами описаны в
-`docs/studio-stack.md`. Не добавляйте сюда `.env`, `cookies.txt`, OAuth,
+[`CATALOG.md`](../CATALOG.md). Не добавляйте сюда `.env`, `cookies.txt`, OAuth,
 ключи, `vendor` целиком, папки `work/`, `out/`, `video/`, локальные модели или
 кэши.

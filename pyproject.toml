@@ -20,6 +20,12 @@ dependencies = [
     # editable timeline export (FCPXML / Resolve)
     "opentimelineio>=0.18",
     "otio-fcpx-xml-adapter>=1.0",
+    # music pick + beat grid (was a separate uv tool with its own torch)
+    "earshot",
+    # background removal; models in ./models/rembg (U2NET_HOME)
+    "rembg[gpu]>=2.0",
+    "vtracer>=0.6.15",
+    "spandrel>=0.4.2",
 ]
 
 [[tool.uv.index]]
@@ -30,6 +36,7 @@ explicit = true
 [tool.uv.sources]
 torch = { index = "pytorch-cu128" }
 torchvision = { index = "pytorch-cu128" }
+earshot = { path = "vendor/earshot", editable = true }
 
 [dependency-groups]
 dev = [

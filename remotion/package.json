@@ -8,10 +8,18 @@
     "still": "remotion still src/index.ts AiflPromo"
   },
   "dependencies": {
+    "@react-three/fiber": "9.8.2",
     "@remotion/cli": "4.0.484",
+    "@remotion/motion-blur": "4.0.484",
+    "@remotion/noise": "4.0.484",
+    "@remotion/paths": "4.0.484",
+    "@remotion/three": "4.0.484",
+    "@remotion/transitions": "4.0.484",
+    "@types/three": "0.187.0",
     "react": "19.2.7",
     "react-dom": "19.2.7",
-    "remotion": "4.0.484"
+    "remotion": "4.0.484",
+    "three": "0.187.0"
   },
   "devDependencies": {
     "@types/react": "19.2.17",

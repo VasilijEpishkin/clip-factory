@@ -1,0 +1,1837 @@
+{
+ "schema_version": 1,
+ "updated": "2026-12-02",
+ "tools": [
+  {
+   "id": "comfyui",
+   "name": "ComfyUI",
+   "type": "программа",
+   "section": "image-gen",
+   "status": "пробовать",
+   "url": "https://github.com/comfyanonymous/ComfyUI",
+   "purpose": "Графовый движок локальной генерации изображений и видео",
+   "note": "Отдельное окружение: не смешивать с pyproject проекта (другая сборка CUDA)"
+  },
+  {
+   "id": "freefield",
+   "name": "FreeField",
+   "type": "нода ComfyUI",
+   "section": "video-gen",
+   "status": "пробовать",
+   "url": "https://github.com/droppedmyza/freefield",
+   "purpose": "Готовые эффекты и workflow поверх ComfyUI (LTX, VFX: свечение, дым, частицы)",
+   "note": "Нужно 8+ ГБ VRAM, ~25 ГБ диска; часть Wan-workflow требует 24 ГБ"
+  },
+  {
+   "id": "open-generative-ai",
+   "name": "Open Generative AI",
+   "type": "программа",
+   "section": "image-gen",
+   "status": "изучить",
+   "url": "https://github.com/Anil-matcha/Open-Generative-AI",
+   "purpose": "Оболочка студии генерации картинок и видео: локальные модели + облачные API",
+   "note": "Пересекается с ComfyUI; не всё бесплатно и локально"
+  },
+  {
+   "id": "voicestudio",
+   "name": "VoiceStudio",
+   "type": "программа",
+   "section": "voice",
+   "status": "пробовать",
+   "url": "https://github.com/debpalash/VoiceStudio",
+   "purpose": "Локальные TTS, дизайн и клонирование голоса, дубляж, транскрипция",
+   "note": "AGPL-3.0; у каждой модели свои условия. Клонировать только с согласия"
+  },
+  {
+   "id": "openwhispr",
+   "name": "OpenWhispr",
+   "type": "программа",
+   "section": "speech",
+   "status": "изучить",
+   "url": "https://github.com/OpenWhispr/openwhispr",
+   "purpose": "Диктовка голосом в текст на рабочем компьютере (локально или облако)",
+   "note": "Это ввод для IDE/агента, не озвучка"
+  },
+  {
+   "id": "mocapanything-v2",
+   "name": "MoCapAnything V2",
+   "type": "программа",
+   "section": "3d",
+   "status": "изучить",
+   "url": "https://github.com/phongdaot/MocapAnything",
+   "purpose": "Видео с одной камеры → 3D-поза для произвольного скелета (ретаргетинг)",
+   "note": "Реимплементация статьи; отдельный GPU-пайплайн"
+  },
+  {
+   "id": "comfyui-ai-assistant",
+   "name": "ComfyUI AI Assistant (CrazyDashTool)",
+   "type": "нода ComfyUI",
+   "section": "image-gen",
+   "status": "изучить",
+   "url": "https://github.com/CrazyDashTool/ComfyUI-AI-Assistant",
+   "purpose": "Чат и улучшатель промптов внутри ComfyUI (Ollama, LM Studio, облако)",
+   "note": "Перед установкой — проверка безопасности"
+  },
+  {
+   "id": "rembg",
+   "name": "Rembg",
+   "type": "CLI",
+   "section": "image-edit",
+   "status": "используем",
+   "url": "https://github.com/danielgatis/rembg",
+   "purpose": "Удаление фона (модели u2net, isnet, birefnet)",
+   "note": "Для гравюр isnet режет плохо — брать birefnet"
+  },
+  {
+   "id": "upscayl",
+   "name": "Upscayl",
+   "type": "программа",
+   "section": "image-edit",
+   "status": "пробовать",
+   "url": "https://github.com/upscayl/upscayl",
+   "purpose": "Апскейл фото в графической программе"
+  },
+  {
+   "id": "real-esrgan",
+   "name": "Real-ESRGAN",
+   "type": "модель",
+   "section": "image-edit",
+   "status": "используем",
+   "url": "https://github.com/xinntao/Real-ESRGAN",
+   "purpose": "Апскейл изображений ×4, пакетно",
+   "note": "Используется в scripts/paper_prep.py"
+  },
+  {
+   "id": "lama-cleaner",
+   "name": "IOPaint (formerly lama-cleaner)",
+   "type": "программа",
+   "section": "image-edit",
+   "status": "используем",
+   "url": "https://github.com/Sanster/IOPaint",
+   "purpose": "Удаление объектов и дорисовка фона (LaMa)",
+   "note": "LaMa вызывается из scripts/paper_prep.py"
+  },
+  {
+   "id": "segment-anything-2",
+   "name": "SAM 2",
+   "type": "модель",
+   "section": "image-edit",
+   "status": "пробовать",
+   "url": "https://github.com/facebookresearch/sam2",
+   "purpose": "Точная маска объекта по кликам на фото и видео",
+   "note": "Нужен для чистых вырезок из гравюр"
+  },
+  {
+   "id": "depth-anything-v2",
+   "name": "Depth Anything V2",
+   "type": "модель",
+   "section": "image-edit",
+   "status": "используем",
+   "url": "https://github.com/DepthAnything/Depth-Anything-V2",
+   "purpose": "Карта глубины для 2.5D-проездов и параллакса",
+   "note": "Small-версия в scripts/paper_prep.py"
+  },
+  {
+   "id": "comfyui-manager",
+   "name": "ComfyUI Manager",
+   "type": "нода ComfyUI",
+   "section": "image-gen",
+   "status": "пробовать",
+   "url": "https://github.com/ltdrdata/ComfyUI-Manager",
+   "purpose": "Установка и обновление нод ComfyUI"
+  },
+  {
+   "id": "comfyui-video-helper",
+   "name": "ComfyUI VideoHelperSuite",
+   "type": "нода ComfyUI",
+   "section": "video-gen",
+   "status": "пробовать",
+   "url": "https://github.com/Kosinkadink/ComfyUI-VideoHelperSuite",
+   "purpose": "Загрузка и сохранение видео внутри ComfyUI"
+  },
+  {
+   "id": "wan2gp",
+   "name": "Wan2GP",
+   "type": "программа",
+   "section": "video-gen",
+   "status": "пробовать",
+   "url": "https://github.com/deepbeepmeep/Wan2GP",
+   "purpose": "Локальная генерация видео моделями Wan (i2v, VACE) на слабых GPU",
+   "note": "Тест VACE на Colab T4 (23.11.2026) — слабый результат"
+  },
+  {
+   "id": "video2x",
+   "name": "Video2X",
+   "type": "программа",
+   "section": "video-enhance",
+   "status": "пробовать",
+   "url": "https://github.com/k4yt3x/video2x",
+   "purpose": "Апскейл и интерполяция кадров видео"
+  },
+  {
+   "id": "auto-editor",
+   "name": "auto-editor",
+   "type": "CLI",
+   "section": "video-edit",
+   "status": "пробовать",
+   "url": "https://github.com/WyattBlue/auto-editor",
+   "purpose": "Автоматически вырезает паузы и тишину"
+  },
+  {
+   "id": "losslesscut",
+   "name": "LosslessCut",
+   "type": "программа",
+   "section": "video-edit",
+   "status": "пробовать",
+   "url": "https://github.com/mifi/lossless-cut",
+   "purpose": "Быстрая нарезка без перекодирования"
+  },
+  {
+   "id": "kdenlive",
+   "name": "Kdenlive",
+   "type": "программа",
+   "section": "video-edit",
+   "status": "пробовать",
+   "url": "https://github.com/KDE/kdenlive",
+   "purpose": "Ручной монтаж на таймлайне",
+   "note": "На Windows; WSLg нестабилен"
+  },
+  {
+   "id": "shotcut",
+   "name": "Shotcut",
+   "type": "программа",
+   "section": "video-edit",
+   "status": "изучить",
+   "url": "https://github.com/mltframework/shotcut",
+   "purpose": "Ручной монтаж, альтернатива Kdenlive"
+  },
+  {
+   "id": "audacity",
+   "name": "Audacity",
+   "type": "программа",
+   "section": "audio",
+   "status": "пробовать",
+   "url": "https://github.com/audacity/audacity",
+   "purpose": "Запись, чистка и правка звука вручную"
+  },
+  {
+   "id": "demucs",
+   "name": "Demucs",
+   "type": "модель",
+   "section": "audio",
+   "status": "пробовать",
+   "url": "https://github.com/facebookresearch/demucs",
+   "purpose": "Разделение голоса, музыки и инструментов",
+   "note": "htdemucs укладывается в ~4 ГБ VRAM"
+  },
+  {
+   "id": "whisperx",
+   "name": "WhisperX",
+   "type": "библиотека",
+   "section": "speech",
+   "status": "пробовать",
+   "url": "https://github.com/m-bain/whisperX",
+   "purpose": "Таймкоды слов и диаризация поверх Whisper"
+  },
+  {
+   "id": "blender",
+   "name": "Blender",
+   "type": "программа",
+   "section": "3d",
+   "status": "используем",
+   "url": "https://github.com/blender/blender",
+   "purpose": "3D-сцены, анимация, рендер Cycles; сцена целиком кодом через bpy",
+   "note": "Рендер без окна: blender.exe -b -P scene.py"
+  },
+  {
+   "id": "ai-youtube-shorts-generator",
+   "name": "AI YouTube Shorts Generator",
+   "type": "программа",
+   "section": "video-edit",
+   "status": "отклонён",
+   "url": "https://github.com/Anil-matcha/AI-Youtube-Shorts-Generator",
+   "purpose": "Автонарезка Shorts из длинного видео через LLM",
+   "note": "Шаблонный результат; своя нарезка — clip.py"
+  },
+  {
+   "id": "rea-video",
+   "name": "rea-video",
+   "type": "скилл",
+   "section": "research",
+   "status": "установлен",
+   "url": "https://github.com/JuneYaooo/rea-video",
+   "purpose": "Разбор референсного видео по планам"
+  },
+  {
+   "id": "lemo-opuscar",
+   "name": "Lemo-Opuscar",
+   "type": "скилл",
+   "section": "video-edit",
+   "status": "установлен",
+   "url": "https://github.com/lemomo-ai/lemo-opuscar",
+   "purpose": "Монтаж и сборка роликов агентом"
+  },
+  {
+   "id": "openmotion",
+   "name": "OpenMotion",
+   "type": "программа",
+   "section": "motion",
+   "status": "изучить",
+   "url": "https://github.com/nexu-io/openmotion",
+   "purpose": "Референсное видео → редактируемая моушн-графика",
+   "note": "Проверить для заставок и титров"
+  },
+  {
+   "id": "comfyui-readable-node",
+   "name": "ComfyUI Readable Node",
+   "type": "скилл",
+   "section": "agents",
+   "status": "изучить",
+   "url": "https://github.com/nomadoor/comfyui-readable-node",
+   "purpose": "Агент разбирает сложный граф ComfyUI, собирает читаемый вариант без изменения назначения; разбивает многоцелевые графы, убирает скрытые связи, сокращает custom nodes.",
+   "note": "~25 нод за ~10 минут, большие графы ~20–40 минут; возможна потеря поведения или сбой, итог проверять в ComfyUI."
+  },
+  {
+   "id": "comfyui-photodeblur",
+   "name": "ComfyUI-PhotoDeblur",
+   "type": "нода ComfyUI",
+   "section": "image-edit",
+   "status": "изучить",
+   "url": "https://github.com/porfeng/ComfyUI-PhotoDeblur",
+   "purpose": "Исправление умеренного смаза от движения/дрожания камеры HI-Diff и MISCFilter, полноразмерно по тайлам.",
+   "note": "TTA ~8× вычислений; не лечит дефокус/пересвет; портреты и мелкие лица нестабильны; веса отдельно."
+  },
+  {
+   "id": "directors-console",
+   "name": "Director's Console",
+   "type": "нода ComfyUI",
+   "section": "comfyui",
+   "status": "изучить",
+   "url": "https://github.com/NickPittas/DirectorsConsole",
+   "purpose": "Управление промптами кино, параметрами камеры/света, раскадровкой, заданиями ComfyUI, галереей, встроенным Pi/Codex-агентом.",
+   "note": "Встроенный agent harness Pi/Codex; реальная генерация зависит от workflow и backend; отдельные API providers могут быть платными."
+  },
+  {
+   "id": "nuke-to-comfyui",
+   "name": "NukeToComfyUI",
+   "type": "нода ComfyUI",
+   "section": "comfyui",
+   "status": "изучить",
+   "url": "https://github.com/NickPittas/NukeToComfyUI",
+   "purpose": "Двусторонний обмен изображением, видео и масками между Foundry Nuke и ComfyUI, включая EXR/альфу и прогресс.",
+   "note": "Nuke — отдельное коммерческое ПО; безопасность локального HTTP bridge, не открывать наружу; ComfyUI, веса и Nuke не входят в installer."
+  },
+  {
+   "id": "ae2comfyui",
+   "name": "AE2ComfyUI",
+   "type": "нода ComfyUI",
+   "section": "comfyui",
+   "status": "изучить",
+   "url": "https://github.com/NickPittas/AE2ComfyUI",
+   "purpose": "Передать композицию/маску из Adobe After Effects в ComfyUI и вернуть результат на тот же таймлайн.",
+   "note": "AE платный и не нужен базовому clip.py; цветовоспроизведение, альфа и тайминг надо отдельно тестировать."
+  },
+  {
+   "id": "comfyui-media",
+   "name": "Comfyui_Media",
+   "type": "нода ComfyUI",
+   "section": "comfyui",
+   "status": "изучить",
+   "url": "https://github.com/NickPittas/Comfyui_Media",
+   "purpose": "Чтение MOV/MP4 и последовательностей PNG/EXR/TIFF, предварительный просмотр и экспорт H.264, ProRes, кадровых последовательностей.",
+   "note": "Пересекается с VideoHelperSuite; сравнить поддержку EXR/ProRes и корректное число кадров для WAN (4n+1), LTX (8n+1), H3 (17n+5)."
+  },
+  {
+   "id": "camera-angle-selector",
+   "name": "ComfyUI Camera Angle Selector",
+   "type": "нода ComfyUI",
+   "section": "comfyui",
+   "status": "изучить",
+   "url": "https://github.com/NickPittas/ComfyUI_CameraAngleSelector",
+   "purpose": "Выбор до 96 ракурсов для Qwen-Image-Edit-2511 Multiple-Angles-LoRA: 8 направлений × 4 высоты × 3 крупности.",
+   "note": "Не управляет физической камерой и не гарантирует правильный новый ракурс; применимость зависит от конкретной LoRA и модели."
+  },
+  {
+   "id": "relayvsr",
+   "name": "RelayVSR",
+   "type": "модель",
+   "section": "video-enhance",
+   "status": "изучить",
+   "url": "https://github.com/kopperx/RelayVSR",
+   "purpose": "Видео низкого разрешения → более чёткое видео; большая модель создаёт опорные ключевые кадры, лёгкая распространяет детали.",
+   "note": "Экспериментальный VSR; не оценивать только по рекламной скорости; тяжёлые GPU, сравнить временные артефакты."
+  },
+  {
+   "id": "seedvr2",
+   "name": "SeedVR2",
+   "type": "модель",
+   "section": "video-enhance",
+   "status": "изучить",
+   "url": "https://github.com/IceClear/SeedVR2",
+   "purpose": "Восстановление детализации изображения/видео одностадийной диффузионной моделью.",
+   "note": "Тяжёлый diffusion VSR; сравнить стабильность и время на одинаковых фрагментах."
+  },
+  {
+   "id": "flashvsr-plus",
+   "name": "FlashVSR+",
+   "type": "модель",
+   "section": "video-enhance",
+   "status": "изучить",
+   "url": "https://github.com/OpenImagingLab/FlashVSR_Plus",
+   "purpose": "Быстрый одностадийный видеосуперразрешатель, оптимизированный для 4K.",
+   "note": "В upstream заявлены 4K без тайлинга на RTX 4090 24GB; не переносить аппаратные результаты на другие GPU."
+  },
+  {
+   "id": "sparkvsr",
+   "name": "SparkVSR",
+   "type": "модель",
+   "section": "video-enhance",
+   "status": "изучить",
+   "url": "https://github.com/taco-group/SparkVSR",
+   "purpose": "Суперразрешение видео с управлением через улучшенные ключевые кадры.",
+   "note": "Пользователь может править опорные кадры; качество передачи зависит от них, сравнить ошибки и мерцание."
+  },
+  {
+   "id": "ltx-2-5",
+   "name": "LTX-2.5",
+   "type": "модель",
+   "section": "video-gen",
+   "status": "изучить",
+   "url": "https://docs.ltx.io/models/ltx-2-5/",
+   "purpose": "Генерация видео из текста, изображения или аудио; НЕ специализированный VSR-движок.",
+   "note": "Сравнение с VSR как upscaler требует одинаковой задачи и подтверждённого enhancement workflow; API имеет отдельную тарификацию."
+  },
+  {
+   "id": "nvidia-rtx-vsr",
+   "name": "NVIDIA RTX Video Super Resolution",
+   "type": "программа",
+   "section": "video-enhance",
+   "status": "изучить",
+   "url": "https://nvidia.custhelp.com/app/answers/detail/a_id/5448",
+   "purpose": "Уменьшение артефактов сжатия и повышение резкости/разрешения при просмотре видео на RTX.",
+   "note": "В браузере/плеере улучшает воспроизведение; не считать автоматически доступным экспортом для монтажного конвейера; отдельные SDK-интеграции."
+  },
+  {
+   "id": "moss-image",
+   "name": "MOSS-Image Base/SFT",
+   "type": "модель",
+   "section": "models",
+   "status": "изучить",
+   "url": "https://github.com/OpenMOSS/MOSS-Image",
+   "purpose": "Базовая модель изображений с поддержкой управляемой JSON-раскладки текста/объектов и сильным рендерингом текста.",
+   "note": "Нужны соответствующие text encoder/VAE/weights; Base и SFT ведут себя по-разному, ComfyUI имеет нативную поддержку."
+  },
+  {
+   "id": "moss-character-catalog",
+   "name": "MOSS Image Character Catalog",
+   "type": "модель",
+   "section": "models",
+   "status": "изучить",
+   "url": "https://github.com/ukr8b3g-cmyk/MOSS-Image-Character-Catalog",
+   "purpose": "Онлайн-галерея референсов и промптов: 314 стилей плюс 34 395 образов персонажей на дату проверки.",
+   "note": "Каталог примеров не гарантирует точность сходства персонажа; онлайн можно смотреть без GPU, скачивание полного пакета ~2 ГБ."
+  },
+  {
+   "id": "swarmui-layout-editor",
+   "name": "SwarmUI Layout Editor",
+   "type": "модель",
+   "section": "models",
+   "status": "изучить",
+   "url": "https://github.com/jambavant/SwarmUI-LayoutEditor",
+   "purpose": "Рисование прямоугольников текста, объектов и персонажей и экспорт MOSS JSON layout.",
+   "note": "Standalone HTML можно открывать локально; плагин SwarmUI устанавливается отдельно. Более ~12 блоков предупреждает о сложности."
+  },
+  {
+   "id": "moss-detailer",
+   "name": "MOSS Detailer",
+   "type": "LoRA",
+   "section": "models",
+   "status": "изучить",
+   "url": "https://civitai.com/models/3028777/moss-detailer",
+   "purpose": "Предположительно LoRA-слайдер повышения детализации без смены стилистики.",
+   "note": "Civitai-страница не открылась при проверке; НЕ подтверждены точный функционал, лицензия, файл и совместимость."
+  },
+  {
+   "id": "moss-smart-sampler",
+   "name": "ComfyUI MOSS Smart Sampler",
+   "type": "нода ComfyUI",
+   "section": "models",
+   "status": "изучить",
+   "url": "https://github.com/VictorDmAlves/comfyui-moss-smart-sampler",
+   "purpose": "Меняет sigma schedule (Native, Stage Weighted, Smooth Warp), 5 пресетов Fast/Balanced/Realism/Quality/Turbo.",
+   "note": "README сейчас содержит ошибку в команде git clone (ссылается на comfyui-ollama-bridge); клонировать именно URL в source. Изменение schedule не гарантирует качество."
+  },
+  {
+   "id": "moss-idm-two-steps",
+   "name": "MOSS-Image IDM 2 Steps",
+   "type": "модель",
+   "section": "models",
+   "status": "изучить",
+   "url": "https://huggingface.co/akhaliq/MOSS-Image-IDM-2-Steps",
+   "purpose": "Двухшаговая дистилляция MOSS SFT; ускорение черновых text-to-image генераций.",
+   "note": "Для T2I использовать v1 export-750, v2 для edit регрессирует в обычном T2I; структурное редактирование плохо; требует rapid-moss, обычный LoRA Loader не подходит."
+  },
+  {
+   "id": "moss-int4",
+   "name": "MossInt4",
+   "type": "модель",
+   "section": "models",
+   "status": "изучить",
+   "url": "https://huggingface.co/DeltaEngine/MossInt4",
+   "purpose": "INT4-веса MOSS SFT, ориентированные на запуск в браузере через WebGPU.",
+   "note": "Существование подтверждено через HF index/зеркало; страницу model card напрямую открыть не удалось; требования WebGPU/качество/размер требуют отдельной проверки, 7.5 GB пользовательское утверждение не подтверждено."
+  },
+  {
+   "id": "moss-double-exposure",
+   "name": "Double Exposure Style MOSS",
+   "type": "LoRA",
+   "section": "models",
+   "status": "изучить",
+   "url": "https://civitai.com/models/3028673/double-exposure-style-moss",
+   "purpose": "Стилизованная двойная экспозиция для постеров и комикс-обложек; заявлен триггер ral-dubl.",
+   "note": "Civitai недоступен, model card и лицензия не подтверждены."
+  },
+  {
+   "id": "moss-isometric",
+   "name": "Isometric Diorama Style MOSS",
+   "type": "LoRA",
+   "section": "models",
+   "status": "изучить",
+   "url": "https://civitai.com/models/3028647/isometric-diorama-style-moss",
+   "purpose": "Изометрические диорамы и миниатюры; заявлен триггер ral-cubiq.",
+   "note": "Civitai недоступен, model card и лицензия не подтверждены."
+  },
+  {
+   "id": "moss-disney-style",
+   "name": "Disney Style MOSS",
+   "type": "LoRA",
+   "section": "models",
+   "status": "изучить",
+   "url": "https://civitai.com/models/3037014/disney-style-moss",
+   "purpose": "Рисованная 2D анимационная стилистика, указанная в пользовательском списке.",
+   "note": "Civitai недоступен; проверять правообладателей/сходство с известными персонажами и лицензию модели."
+  },
+  {
+   "id": "moss-hand-eight",
+   "name": "diffu-moss-hand-eight",
+   "type": "LoRA",
+   "section": "models",
+   "status": "изучить",
+   "url": "https://huggingface.co/Gabriel/diffu-moss-hand-eight",
+   "purpose": "Генерация восьми видов исторических шведских архивных почерков для синтетических документов.",
+   "note": "Сделан для MOSS Base и diffu/PEFT, не универсальная ComfyUI LoRA; автор предупреждает о необходимости проверки текста."
+  },
+  {
+   "id": "moss-35mm",
+   "name": "MOSS 35mm",
+   "type": "LoRA",
+   "section": "models",
+   "status": "изучить",
+   "url": "https://civitai.com/models/3035672/moss-35mm",
+   "purpose": "Плёночная стилизация 35 mm по пользовательскому описанию.",
+   "note": "Civitai не открылся; нельзя утверждать, что триггер отсутствует или что модель проверена."
+  },
+  {
+   "id": "moss-acrylic-marker",
+   "name": "MOSS Acrylic Marker",
+   "type": "LoRA",
+   "section": "models",
+   "status": "изучить",
+   "url": "https://civitai.com/models/3037889/moss-acrylic-marker",
+   "purpose": "Стилизация под акриловый маркер; заявлен триггер acrylic marker.",
+   "note": "Civitai недоступен; нужны подтверждение и лицензия."
+  },
+  {
+   "id": "moss-ungpt",
+   "name": "un-GPT LoRA for MOSS",
+   "type": "LoRA",
+   "section": "models",
+   "status": "изучить",
+   "url": "https://github.com/bag3labo/moss-image-ungpt",
+   "purpose": "Второй проход re-sample по изображению MOSS SFT: меньше глянца, более плоские тени и линии.",
+   "note": "Это edit LoRA для второго прохода, НЕ стоит просто подключать к генерации T2I; субъективное качество и сохранение деталей проверять."
+  },
+  {
+   "id": "moss-flat-top-hair",
+   "name": "Male Flat Top Hair MOSS",
+   "type": "LoRA",
+   "section": "models",
+   "status": "изучить",
+   "url": "https://civitai.com/models/3030664/male-flat-top-hair-moss",
+   "purpose": "LoRA-концепт для определённой причёски.",
+   "note": "Civitai недоступен, применимость узкая; приоритет низкий."
+  },
+  {
+   "id": "moss-realistic-snapshot",
+   "name": "MOSS Image Realistic Snapshot",
+   "type": "LoRA",
+   "section": "models",
+   "status": "изучить",
+   "url": "https://huggingface.co/platote/moss-image-realisticsnapshot",
+   "purpose": "Предполагаемый реалистичный snapshot стиль.",
+   "note": "Hugging Face репозиторий существует, но model card отсутствует: нет документированных настроек, исходной базы, лицензии."
+  },
+  {
+   "id": "moss-panel-dataset",
+   "name": "ComfyUI MossPanelDataset",
+   "type": "нода ComfyUI",
+   "section": "models",
+   "status": "изучить",
+   "url": "https://github.com/sepiablue-ai/ComfyUI-MossPanelDataset",
+   "purpose": "Создание манга-страниц по 2–6 панелей с персонажами, сценами, репликами и вариантами композиции.",
+   "note": "Требует MOSS-совместимого ComfyUI; ограничение общих персонажей 3; готовые 196 раскладок. Проверить registry status."
+  },
+  {
+   "id": "hades-moss-suite",
+   "name": "HaDeS MOSS Suite",
+   "type": "нода ComfyUI",
+   "section": "models",
+   "status": "изучить",
+   "url": "https://github.com/Devildonia/HaDeS-MOSS-Suite",
+   "purpose": "Ноды MOSS: loader, multi-LoRA, смешивание моделей, layout editor, контроль и профили сэмплинга.",
+   "note": "Не ставить автоматически вместе с MossPhoton и Smart Sampler: пересекающиеся sampler/LoRA-функции, отдельно сравнить."
+  },
+  {
+   "id": "moss-photon",
+   "name": "ComfyUI MossPhoton",
+   "type": "нода ComfyUI",
+   "section": "models",
+   "status": "изучить",
+   "url": "https://github.com/Kostik2702/ComfyUI-MossPhoton",
+   "purpose": "Контролируемое сэмплирование MOSS SFT, LoRA phases, турбо-режимы, отчёты и повторяемое сравнение с native.",
+   "note": "Автор отмечает, что только reference stable на указанной конфигурации, качество turbo не доказано; Base не проверена."
+  },
+  {
+   "id": "moss-image-heal",
+   "name": "MOSS-Image-heal",
+   "type": "модель",
+   "section": "models",
+   "status": "изучить",
+   "url": "https://huggingface.co/KBlueLeaf/MOSS-Image-heal",
+   "purpose": "Файнтюн Base со стабилизацией численного residual stream; форматы bf16/fp16/int8.",
+   "note": "НЕ доказано, что это специальный улучшатель композиции манги: автор описывает численное оздоровление и близкие к Base выходы; тяжёлые веса."
+  },
+  {
+   "id": "moss-film-prompts",
+   "name": "52 Film & Camera Prompts for MOSS",
+   "type": "гайд",
+   "section": "models",
+   "status": "изучить",
+   "url": "https://robertcreative.com/blog/moss-image-film-camera-prompts",
+   "purpose": "Практическая подборка 52 работающих плёночных/камерных рецептов с negative prompt и скриншотами.",
+   "note": "Из 68 вариантов автор счёл полезными 52; применимо к конкретным настройкам MOSS и seed, не универсальный benchmark."
+  },
+  {
+   "id": "fizgig",
+   "name": "Fizgig — LoRA & Fine-tune Studio",
+   "type": "программа",
+   "section": "models",
+   "status": "изучить",
+   "url": "https://github.com/shootthesound/Fizgig",
+   "purpose": "Локальная студия обучения и ремонта LoRA/LoKR, sliders, full finetune и сравнения эпох для MOSS-Image и других моделей.",
+   "note": "Автор указывает MOSS LoRA training с 12 GB VRAM в части режимов; результаты зависят от RAM/режима. Сначала изучить лицензию, датасет, требования и совместимость; не включать тяжёлый тренинг в runtime Clip Factory."
+  },
+  {
+   "id": "moss-character-lora-reddit",
+   "name": "Character LoRA MOSS guide (RTX 3060)",
+   "type": "гайд",
+   "section": "models",
+   "status": "изучить",
+   "url": "https://www.reddit.com/r/comfyui/comments/1xk0670",
+   "purpose": "Пользовательская инструкция обучения character LoRA MOSS на 12 GB видеокарте.",
+   "note": "Reddit thread не прочитан, параметров и выводов не подтверждать; сравнить с KohakuMossTrainer/Fizgig."
+  },
+  {
+   "id": "moss-base-realism-workflow-paste",
+   "name": "MOSS Base realism workflow (Pastebin)",
+   "type": "гайд",
+   "section": "models",
+   "status": "изучить",
+   "url": "https://pastebin.com/zDg9xMKq",
+   "purpose": "Предполагаемый workflow для фотореализма MOSS Base без дополнительных LoRA.",
+   "note": "Pastebin не удалось открыть; сторонний JSON и команды НЕ импортировать автоматически."
+  },
+  {
+   "id": "moss-base-realism-reddit",
+   "name": "MOSS Base realism discussion",
+   "type": "гайд",
+   "section": "models",
+   "status": "изучить",
+   "url": "https://www.reddit.com/r/StableDiffusion/comments/1xlfsjd/making_mossbase_look_good_for_realism_workflow/",
+   "purpose": "Обсуждение настроек MOSS Base для реалистичных изображений.",
+   "note": "Reddit thread не прочитан, не считать метод доказанным."
+  },
+  {
+   "id": "vsr-comparison-20261102",
+   "name": "Video Upscaler comparison demo 2026-11-02",
+   "type": "гайд",
+   "section": "video-enhance",
+   "status": "изучить",
+   "url": "https://www.youtube.com/watch?v=27kdYJlOONA",
+   "purpose": "Видео-демонстрация апскейлеров на животных/синтетике, автор SECourses.",
+   "note": "Не независимый научный benchmark: маркетинговая демонстрация конкретного ПО, конкретного железа, разный режим инференса."
+  },
+  {
+   "id": "vsr-comparison-20261106",
+   "name": "VSR engine comparison demo 2026-11-06",
+   "type": "гайд",
+   "section": "video-enhance",
+   "status": "изучить",
+   "url": "https://www.youtube.com/watch?v=QHa7-HG5cgE",
+   "purpose": "Сравнение RelayVSR/SeedVR2/FlashVSR+ в приложении SECourses.",
+   "note": "Скорость ~9× — заявление автора на RTX 5090 и конкретном видео, не переносить на все режимы и GPU."
+  },
+  {
+   "id": "panorama-stickers",
+   "name": "ComfyUI Panorama Stickers",
+   "type": "программа",
+   "section": "image-gen",
+   "status": "изучить",
+   "url": "https://github.com/nomadoor/ComfyUI-Panorama-Stickers",
+   "purpose": "360-панорамы: Панорама, интерактивный просмотр, вставки, перспективные кадры",
+   "note": "Отдельный ComfyUI pack; требуется compatible panorama workflow/LoRA"
+  },
+  {
+   "id": "blocksfield",
+   "name": "Blocksfield",
+   "type": "программа",
+   "section": "3d",
+   "status": "изучить",
+   "url": "https://github.com/Hcoder10/blocksfield",
+   "purpose": "игры и интерактив: Играбельная three.js-игра или Roblox place с графикой/звуком",
+   "note": "У автора RTX 5090/32 GB, около 106 GB весов; это не видеоредактор"
+  },
+  {
+   "id": "imagination-studio",
+   "name": "Imagination Studio",
+   "type": "программа",
+   "section": "comfyui",
+   "status": "изучить",
+   "url": "https://github.com/drowzeys/Imagination-Studio-by-keys-Wasserman",
+   "purpose": "AI-кинопроизводство: План съёмки, кадры, видео, звук, экспорт",
+   "note": "Ориентирован на Mac Apple Silicon и NVIDIA DGX Spark; версии моделей меняются"
+  },
+  {
+   "id": "paint-a-plate",
+   "name": "Paint a Plate",
+   "type": "программа",
+   "section": "video-enhance",
+   "status": "изучить",
+   "url": "https://github.com/AInVFX/ainvfx-paintaplate",
+   "purpose": "VFX и видеоретушь: Объект удалён/добавлен/пересвечен по всей последовательности",
+   "note": "По README желательно 32 GB VRAM+, ~60 GB весов; ограничение длины шота/моделей"
+  },
+  {
+   "id": "comfyart",
+   "name": "ComfyArt",
+   "type": "программа",
+   "section": "comfyui",
+   "status": "изучить",
+   "url": "https://github.com/jtydhr88/ComfyArt",
+   "purpose": "визуальный холст для агента: Холст tldraw с генерацией изображений/видео/3D/аудио",
+   "note": "Агенты Hermes/Codex/Claude; облачный режим требует API-ключ и может стоить денег"
+  },
+  {
+   "id": "creativefield",
+   "name": "Creativefield",
+   "type": "программа",
+   "section": "comfyui",
+   "status": "изучить",
+   "url": "https://github.com/rhymeas/Creativefield",
+   "purpose": "универсальная творческая студия: Видео/картинки/3D, свопы, редактирование фото FotoField",
+   "note": "В онлайн-режиме модели через Comfy Router/кредиты; локально требования зависят от workflow"
+  },
+  {
+   "id": "genobi",
+   "name": "Genobi",
+   "type": "программа",
+   "section": "comfyui",
+   "status": "изучить",
+   "url": "https://github.com/koshimazaki/genobi",
+   "purpose": "голосовое управление AI-студией: Сцены, звук, генерации и монтаж через skills/MCP/CLI",
+   "note": "Голосовой Qwen3-ASR загрузка ~1.9 GB; локальные/облачные генерации различаются"
+  },
+  {
+   "id": "h3-motion",
+   "name": "H3 Motion",
+   "type": "программа",
+   "section": "video-gen",
+   "status": "изучить",
+   "url": "https://github.com/PxTicks/h3-motion",
+   "purpose": "направленное движение объектов: Анимация движения по нарисованному пути",
+   "note": "Зависит от SAM3.1, Qwen Image и MiniMax H3; отдельные модели и GPU"
+  },
+  {
+   "id": "reshoot-4d",
+   "name": "Reshoot 4D",
+   "type": "программа",
+   "section": "3d",
+   "status": "изучить",
+   "url": "https://github.com/itsmetamike/reshoot-4d",
+   "purpose": "виртуальная камера: Новый ракурс/траектория камеры и перерендер видео",
+   "note": "4D-реконструкция приближённая; финальный LTX2.3, GPU-зависимости"
+  },
+  {
+   "id": "oneshot-mv",
+   "name": "OneShot MV",
+   "type": "программа",
+   "section": "video-gen",
+   "status": "изучить",
+   "url": "https://github.com/VisualFrisson/ComfyUI-OneShotMV",
+   "purpose": "музыкальный клип: Покадрово сгенерированный музыкальный клип с lipsync и монтажом в ритм",
+   "note": "LTX2.3, модели и тяжёлый GPU; проверить качество липсинка"
+  },
+  {
+   "id": "freefield-neuregex",
+   "name": "Freefield (neuregex)",
+   "type": "программа",
+   "section": "comfyui",
+   "status": "изучить",
+   "url": "https://github.com/neuregex/freefield",
+   "purpose": "каталог открытых workflow: Изображения/видео/VFX/аудио через app.json + ComfyUI workflow",
+   "note": "~120 приложений, часть шаблоны на общих workflow; поддерживает локально/Modal; не путать с droppedmyza/freefield"
+  },
+  {
+   "id": "spede",
+   "name": "SpEdE",
+   "type": "программа",
+   "section": "3d",
+   "status": "изучить",
+   "url": "https://github.com/Burgstall-labs/ComfyUI-SpEdE",
+   "purpose": "редактирование 3D Gaussian Splat: Удалённый, заменённый или извлечённый 3D-объект",
+   "note": "Не обычное удаление объектов из видео; нужны splat-сцены и multiview"
+  },
+  {
+   "id": "sonder-editor",
+   "name": "Sonder Editor",
+   "type": "программа",
+   "section": "video-edit",
+   "status": "изучить",
+   "url": "https://github.com/SonderSaid/ComfyUI-Sonder-Editor",
+   "purpose": "таймлайн AI-видео: Генерация отдельных диапазонов и длинной истории по таймлайну",
+   "note": "Python 3.10+, FFmpeg 7+; качество зависит от подключённого графа"
+  },
+  {
+   "id": "max-editor",
+   "name": "MAX EDITOR",
+   "type": "программа",
+   "section": "video-edit",
+   "status": "изучить",
+   "url": "https://github.com/xentome/EDITS-WITH-AI",
+   "purpose": "многодорожечный монтаж AI-эдитов: AI-шоты, точечная ретушь, музыкальный мультитрек, финальный экспорт",
+   "note": "По README тест на RTX 3060 12GB; RAM 32GB, диск ~70GB"
+  },
+  {
+   "id": "henge",
+   "name": "Henge",
+   "type": "программа",
+   "section": "video-gen",
+   "status": "изучить",
+   "url": "https://github.com/alisson-anjos/Henge",
+   "purpose": "персонажи и motion transfer: Замена персонажа/головы и перенос движения по шотам",
+   "note": "Опциональный RunPod; не гарантирует сохранение исходных пикселей/сходства; модели/LoRA лицензируются отдельно"
+  },
+  {
+   "id": "audio-retake",
+   "name": "H3 Audio Retake Studio",
+   "type": "программа",
+   "section": "voice",
+   "status": "изучить",
+   "url": "https://github.com/Nebuluss/H3-AudioRetake-studio",
+   "purpose": "ремонт звука и lipsync: Исправленная реплика/артикуляция в коротком отрезке",
+   "note": "Эксперимент; короткая правка около 7 секунд; дополнительные H3 node packs и модели"
+  },
+  {
+   "id": "ffmpeg-skill",
+   "name": "ffmpeg-skill",
+   "type": "скилл",
+   "section": "video-edit",
+   "status": "используем",
+   "url": "https://github.com/kajisho5/ffmpeg-skill",
+   "purpose": "Рецепты FFmpeg для агента: сборка, перекодирование, громкость",
+   "install": "python3 agent-stack/install.py ."
+  },
+  {
+   "id": "video-shotcraft",
+   "name": "video-shotcraft",
+   "type": "скилл",
+   "section": "motion",
+   "status": "используем",
+   "url": "https://github.com/Vincentwei1021/video-shotcraft",
+   "purpose": "Remotion-рецепты планов: 2.5D-камера по картинкам, титры, ритм, звуки Mixkit",
+   "install": "python3 agent-stack/install.py ."
+  },
+  {
+   "id": "anything2explainer",
+   "name": "anything2explainer",
+   "type": "скилл",
+   "section": "motion",
+   "status": "установлен",
+   "url": "https://github.com/Vincentwei1021/anything2explainer",
+   "purpose": "Объясняющее видео из любого материала; правила стиля и ритма",
+   "install": "python3 agent-stack/install.py ."
+  },
+  {
+   "id": "youtube-agent-skill",
+   "name": "youtube-agent-skill",
+   "type": "скилл",
+   "section": "publish",
+   "status": "используем",
+   "url": "https://github.com/Jakeschincariol/youtube-agent-skill",
+   "purpose": "yt-audit, yt-plan, yt-script, yt-package, yt-seo, yt-shorts, yt-retention, yt-viral и др.: весь цикл YouTube-ролика",
+   "install": "python3 agent-stack/install.py ."
+  },
+  {
+   "id": "brag",
+   "name": "brag",
+   "type": "скилл",
+   "section": "research",
+   "status": "установлен",
+   "url": "https://github.com/latent-spaces/brag",
+   "purpose": "Тексты о себе и проекте без воды",
+   "install": "python3 agent-stack/install.py ."
+  },
+  {
+   "id": "prompt-master",
+   "name": "prompt-master",
+   "type": "скилл",
+   "section": "research",
+   "status": "установлен",
+   "url": "https://github.com/nidhinjs/prompt-master",
+   "purpose": "Пишет и чинит промпты для генеративных моделей",
+   "install": "python3 agent-stack/install.py ."
+  },
+  {
+   "id": "seedance-2-prompts-search-skill",
+   "name": "seedance-2-prompts-search-skill",
+   "type": "скилл",
+   "section": "video-gen",
+   "status": "установлен",
+   "url": "https://github.com/YouMind-OpenLab/seedance-2-prompts-search-skill",
+   "purpose": "Поиск готовых промптов для Seedance 2",
+   "install": "python3 agent-stack/install.py ."
+  },
+  {
+   "id": "youmind-codex-plugin",
+   "name": "youmind-codex-plugin",
+   "type": "скилл",
+   "section": "image-gen",
+   "status": "установлен",
+   "url": "https://github.com/YouMind-OpenLab/youmind-codex-plugin",
+   "purpose": "YouMind: create-image, create-slides, create-video, рабочее пространство",
+   "install": "python3 agent-stack/install.py ."
+  },
+  {
+   "id": "last30days-skill",
+   "name": "last30days-skill",
+   "type": "скилл",
+   "section": "research",
+   "status": "установлен",
+   "url": "https://github.com/mvanhorn/last30days-skill",
+   "purpose": "Что обсуждали по теме за 30 дней (Reddit, X, YouTube)",
+   "install": "python3 agent-stack/install.py ."
+  },
+  {
+   "id": "marketingskills",
+   "name": "marketingskills",
+   "type": "скилл",
+   "section": "publish",
+   "status": "установлен",
+   "url": "https://github.com/coreyhaines31/marketingskills",
+   "purpose": "~60 маркетинговых скиллов: копирайтинг, соцсети, SEO, запуск",
+   "install": "python3 agent-stack/install.py ."
+  },
+  {
+   "id": "no-ai-slop",
+   "name": "no-ai-slop",
+   "type": "скилл",
+   "section": "research",
+   "status": "установлен",
+   "url": "https://github.com/petergyang/no-ai-slop",
+   "purpose": "Вычищает из текста штампы ИИ",
+   "install": "python3 agent-stack/install.py ."
+  },
+  {
+   "id": "earshot",
+   "name": "earshot",
+   "type": "скилл",
+   "section": "audio",
+   "status": "используем",
+   "url": "https://github.com/Leonxlnx/earshot",
+   "purpose": "Проверка звука по метрикам: громкость, яркость, атака, «реальность»; real-sound — звуковой дизайн",
+   "install": "python3 agent-stack/install.py ."
+  },
+  {
+   "id": "taste-skill",
+   "name": "taste-skill",
+   "type": "скилл",
+   "section": "agents",
+   "status": "установлен",
+   "url": "https://github.com/Leonxlnx/taste-skill",
+   "purpose": "Вкус в дизайне интерфейсов и графики",
+   "install": "python3 agent-stack/install.py ."
+  },
+  {
+   "id": "cinecode",
+   "name": "cinecode",
+   "type": "скилл",
+   "section": "motion",
+   "status": "установлен",
+   "url": "https://github.com/sarpstar/cinecode",
+   "purpose": "Фильмы кодом; режим Film для длинных роликов с источниками, картами, музыкой",
+   "install": "python3 agent-stack/install.py ."
+  },
+  {
+   "id": "huashu-art-motion",
+   "name": "huashu-art-motion",
+   "type": "скилл",
+   "section": "motion",
+   "status": "установлен",
+   "url": "https://github.com/alchaincyf/huashu-art-motion",
+   "purpose": "«Живые картины» в 35 стилях, 9 приёмов объясняющей анимации",
+   "install": "python3 agent-stack/install.py ."
+  },
+  {
+   "id": "claude-drawing-skill",
+   "name": "claude-drawing-skill",
+   "type": "скилл",
+   "section": "image-gen",
+   "status": "установлен",
+   "url": "https://github.com/cloveric/claude-drawing-skill",
+   "purpose": "Рисунок кодом мазок за мазком, 83 стиля, без генеративных моделей",
+   "install": "python3 agent-stack/install.py ."
+  },
+  {
+   "id": "anidoodle",
+   "name": "anidoodle",
+   "type": "скилл",
+   "section": "motion",
+   "status": "установлен",
+   "url": "https://github.com/alexgreensh/anidoodle",
+   "purpose": "Рисованные кадры, 3D-моушн и объяснялки в 32 стилях, с музыкой и субтитрами",
+   "install": "python3 agent-stack/install.py ."
+  },
+  {
+   "id": "screenwriting-skills",
+   "name": "screenwriting-skills",
+   "type": "скилл",
+   "section": "research",
+   "status": "используем",
+   "url": "https://github.com/jtydhr88/screenwriting-skills",
+   "purpose": "25 скиллов драматургии (sw-*): премиса, структура, сцена, диалог",
+   "install": "python3 agent-stack/install.py ."
+  },
+  {
+   "id": "writers-room-story-engine",
+   "name": "writers-room-story-engine",
+   "type": "скилл",
+   "section": "research",
+   "status": "установлен",
+   "url": "https://github.com/jackterror/writers-room-story-engine",
+   "purpose": "Комната сценаристов: развитие сюжета по шагам",
+   "install": "python3 agent-stack/install.py ."
+  },
+  {
+   "id": "ffmpeg",
+   "name": "FFmpeg / ffprobe",
+   "type": "CLI",
+   "section": "video-edit",
+   "status": "используем",
+   "url": "https://ffmpeg.org/",
+   "purpose": "Нарезка, кодирование (NVENC), субтитры libass, громкость loudnorm −14 LUFS",
+   "note": "Статическая сборка BtbN 8.1 новее системной"
+  },
+  {
+   "id": "yt-dlp",
+   "name": "yt-dlp",
+   "type": "CLI",
+   "section": "sources",
+   "status": "используем",
+   "url": "https://github.com/yt-dlp/yt-dlp",
+   "purpose": "Скачивание видео с YouTube, Instagram и др. (с куками)",
+   "note": "Соблюдать права площадок и авторов"
+  },
+  {
+   "id": "gallery-dl",
+   "name": "gallery-dl",
+   "type": "CLI",
+   "section": "sources",
+   "status": "используем",
+   "url": "https://github.com/mikf/gallery-dl",
+   "purpose": "Скачивание каруселей и галерей (Instagram и др.)"
+  },
+  {
+   "id": "rclone",
+   "name": "rclone",
+   "type": "CLI",
+   "section": "agents",
+   "status": "используем",
+   "url": "https://rclone.org/",
+   "purpose": "Синхронизация с Google Drive; токен годится и для Drive API (комментарии к видео)"
+  },
+  {
+   "id": "faster-whisper",
+   "name": "faster-whisper",
+   "type": "библиотека",
+   "section": "speech",
+   "status": "используем",
+   "url": "https://github.com/SYSTRAN/faster-whisper",
+   "purpose": "Расшифровка речи на GPU (int8), основа clip.py"
+  },
+  {
+   "id": "whisper-ctranslate2",
+   "name": "whisper-ctranslate2",
+   "type": "CLI",
+   "section": "speech",
+   "status": "установлен",
+   "url": "https://github.com/Softcatala/whisper-ctranslate2",
+   "purpose": "CLI-обёртка faster-whisper, совместимая с openai-whisper"
+  },
+  {
+   "id": "mediapipe",
+   "name": "MediaPipe",
+   "type": "библиотека",
+   "section": "video-edit",
+   "status": "установлен",
+   "url": "https://github.com/google-ai-edge/mediapipe",
+   "purpose": "Поиск лиц (BlazeFace) для кадрирования 9:16 в clip.py"
+  },
+  {
+   "id": "pyscenedetect",
+   "name": "PySceneDetect",
+   "type": "библиотека",
+   "section": "video-edit",
+   "status": "установлен",
+   "url": "https://github.com/Breakthrough/PySceneDetect",
+   "purpose": "Поиск склеек и смен сцены"
+  },
+  {
+   "id": "opentimelineio",
+   "name": "OpenTimelineIO",
+   "type": "библиотека",
+   "section": "video-edit",
+   "status": "установлен",
+   "url": "https://github.com/AcademySoftwareFoundation/OpenTimelineIO",
+   "purpose": "Экспорт таймлайна в монтажные программы"
+  },
+  {
+   "id": "opencv-pillow",
+   "name": "OpenCV + Pillow + numpy",
+   "type": "библиотека",
+   "section": "image-edit",
+   "status": "используем",
+   "url": "https://github.com/opencv/opencv-python",
+   "purpose": "Подготовка кадров: inpaint, совмещение (фазовая корреляция), маски, компоненты связности"
+  },
+  {
+   "id": "pymatting",
+   "name": "PyMatting",
+   "type": "библиотека",
+   "section": "image-edit",
+   "status": "используем",
+   "url": "https://github.com/pymatting/pymatting",
+   "purpose": "Альфа-маттинг и очистка цвета краёв вырезки",
+   "note": "scripts/matte.py"
+  },
+  {
+   "id": "birefnet",
+   "name": "BiRefNet",
+   "type": "модель",
+   "section": "image-edit",
+   "status": "используем",
+   "url": "https://github.com/ZhengPeng7/BiRefNet",
+   "purpose": "Точная маска объекта (лучше isnet на гравюрах)",
+   "note": "Через rembg / scripts/paper_prep.py"
+  },
+  {
+   "id": "vtracer",
+   "name": "vtracer",
+   "type": "библиотека",
+   "section": "image-edit",
+   "status": "используем",
+   "url": "https://github.com/visioncortex/vtracer",
+   "purpose": "Растр → вектор (SVG-контуры) для прорисовки линий"
+  },
+  {
+   "id": "scikit-image",
+   "name": "scikit-image",
+   "type": "библиотека",
+   "section": "image-edit",
+   "status": "используем",
+   "url": "https://github.com/scikit-image/scikit-image",
+   "purpose": "Скелетизация линий для эффекта «рисуется пером»",
+   "note": "scripts/trace_lines.py"
+  },
+  {
+   "id": "remotion",
+   "name": "Remotion 4",
+   "type": "библиотека",
+   "section": "motion",
+   "status": "используем",
+   "url": "https://www.remotion.dev/",
+   "purpose": "Видео из React-кода: анимация, титры, сборка ролика целиком",
+   "note": "В репо: remotion/; приватные сцены — remotion/src/local/"
+  },
+  {
+   "id": "remotion-addons",
+   "name": "@remotion/paths, transitions, motion-blur, noise",
+   "type": "библиотека",
+   "section": "motion",
+   "status": "используем",
+   "url": "https://www.remotion.dev/docs",
+   "purpose": "Прорисовка контуров, шторки, размытие в движении, плавное покачивание"
+  },
+  {
+   "id": "hyperframes",
+   "name": "Hyperframes",
+   "type": "CLI",
+   "section": "motion",
+   "status": "установлен",
+   "url": "https://www.npmjs.com/package/hyperframes",
+   "purpose": "HTML + GSAP → MP4",
+   "note": "В репо: hyperframes/; проверка npx hyperframes doctor"
+  },
+  {
+   "id": "gsap-skills",
+   "name": "gsap-skills",
+   "type": "скилл",
+   "section": "motion",
+   "status": "изучить",
+   "url": "https://github.com/greensock/gsap-skills",
+   "purpose": "Анимация GSAP для агента",
+   "note": "Только если не хватит Remotion"
+  },
+  {
+   "id": "manim",
+   "name": "Manim (ecc:manim-video)",
+   "type": "скилл",
+   "section": "motion",
+   "status": "установлен",
+   "url": "https://github.com/ManimCommunity/manim",
+   "purpose": "Математическая анимация: формулы, графики"
+  },
+  {
+   "id": "bang-motion",
+   "name": "bang-motion",
+   "type": "скилл",
+   "section": "motion",
+   "status": "изучить",
+   "url": "https://github.com/bangtutorial/bang-motion",
+   "purpose": "Кинетический текст и камера для заставок",
+   "note": "Кандидат для заставок рубрик"
+  },
+  {
+   "id": "cinematic-video-skill",
+   "name": "cinematic-video-skill",
+   "type": "скилл",
+   "section": "motion",
+   "status": "отклонён",
+   "url": "https://github.com/mylxsw/cinematic-video-skill",
+   "purpose": "Видео кодом в кино-стиле",
+   "note": "Дублирует cinecode; ставит пакеты без версий"
+  },
+  {
+   "id": "every-frame-is-code",
+   "name": "every-frame-is-code",
+   "type": "скилл",
+   "section": "motion",
+   "status": "изучить",
+   "url": "https://github.com/kiselas/every-frame-is-code",
+   "purpose": "Видео кодом, 3D-сцены",
+   "note": "Запасной вариант для 3D; пересекается с HyperFrames"
+  },
+  {
+   "id": "motion-lab",
+   "name": "motion-lab",
+   "type": "скилл",
+   "section": "motion",
+   "status": "отклонён",
+   "url": "https://github.com/berlinify/motion-lab",
+   "purpose": "Моушн-дизайн агентом",
+   "note": "Нет лицензии"
+  },
+  {
+   "id": "vox-director",
+   "name": "vox-director",
+   "type": "скилл",
+   "section": "video-gen",
+   "status": "отклонён",
+   "url": "https://github.com/Alisa0808/vox-director",
+   "purpose": "Ролики в стиле Vox",
+   "note": "Работает через платный Atlas Cloud"
+  },
+  {
+   "id": "sweety-handdraw-video",
+   "name": "sweety-handdraw-video",
+   "type": "скилл",
+   "section": "motion",
+   "status": "изучить",
+   "url": "https://github.com/threerocks/sweety-handdraw-video",
+   "purpose": "Рука рисует объясняющее видео",
+   "note": "Не проверен"
+  },
+  {
+   "id": "moneyprinterturbo",
+   "name": "MoneyPrinterTurbo",
+   "type": "программа",
+   "section": "video-gen",
+   "status": "отклонён",
+   "url": "https://github.com/harry0703/MoneyPrinterTurbo",
+   "purpose": "Автогенерация роликов по теме: текст, стоки, озвучка",
+   "note": "Шаблонный контент"
+  },
+  {
+   "id": "redditvideomakerbot",
+   "name": "RedditVideoMakerBot",
+   "type": "программа",
+   "section": "video-gen",
+   "status": "отклонён",
+   "url": "https://github.com/elebumm/RedditVideoMakerBot",
+   "purpose": "Ролики из веток Reddit",
+   "note": "Шаблонный контент"
+  },
+  {
+   "id": "blender-mcp",
+   "name": "Blender MCP",
+   "type": "MCP",
+   "section": "3d",
+   "status": "установлен",
+   "url": "https://projects.blender.org/lab/blender_mcp",
+   "purpose": "Управление открытым Blender из агента",
+   "note": "Нужен запущенный Blender с аддоном"
+  },
+  {
+   "id": "molecular-nodes",
+   "name": "Molecular Nodes",
+   "type": "плагин",
+   "section": "3d",
+   "status": "установлен",
+   "url": "https://github.com/BradyAJohnston/MolecularNodes",
+   "purpose": "Белки и молекулы из PDB прямо в Blender"
+  },
+  {
+   "id": "trellis2",
+   "name": "TRELLIS.2",
+   "type": "модель",
+   "section": "3d",
+   "status": "изучить",
+   "url": "https://github.com/microsoft/TRELLIS.2",
+   "purpose": "Картинка → 3D-модель",
+   "note": "Тяжёлая; на T4 вряд ли"
+  },
+  {
+   "id": "elevenlabs",
+   "name": "ElevenLabs",
+   "type": "сервис",
+   "section": "voice",
+   "status": "используем",
+   "url": "https://elevenlabs.io/",
+   "purpose": "TTS с таймингами символов, библиотека голосов, Sound Effects",
+   "note": "Платно; scripts/el_tts.py, scripts/tts_fit.py"
+  },
+  {
+   "id": "edge-tts",
+   "name": "edge-tts",
+   "type": "CLI",
+   "section": "voice",
+   "status": "используем",
+   "url": "https://github.com/rany2/edge-tts",
+   "purpose": "Бесплатный TTS Microsoft с таймингами слов",
+   "note": "Русский Dmitry бывает недоступен"
+  },
+  {
+   "id": "gemini-tts",
+   "name": "Gemini TTS API",
+   "type": "сервис",
+   "section": "voice",
+   "status": "пробовать",
+   "url": "https://ai.google.dev/gemini-api/docs/speech-generation",
+   "purpose": "Бесплатный TTS (WAV 24 кГц)",
+   "note": "Бывает, что произносит инструкцию — давать вводную на английском"
+  },
+  {
+   "id": "fish-audio",
+   "name": "fish.audio",
+   "type": "сервис",
+   "section": "voice",
+   "status": "изучить",
+   "url": "https://fish.audio/",
+   "purpose": "TTS и клонирование голоса"
+  },
+  {
+   "id": "rhubarb",
+   "name": "Rhubarb Lip Sync",
+   "type": "CLI",
+   "section": "voice",
+   "status": "используем",
+   "url": "https://github.com/DanielSWolf/rhubarb-lip-sync",
+   "purpose": "Голос → формы рта по времени для липсинка",
+   "note": "MIT; --extendedShapes GHX"
+  },
+  {
+   "id": "duix-avatar",
+   "name": "Duix-Avatar",
+   "type": "программа",
+   "section": "voice",
+   "status": "отклонён",
+   "url": "https://github.com/duixcom/Duix-Avatar",
+   "purpose": "Говорящий аватар-человек",
+   "note": "Не наш формат"
+  },
+  {
+   "id": "librosa",
+   "name": "librosa",
+   "type": "библиотека",
+   "section": "audio",
+   "status": "используем",
+   "url": "https://github.com/librosa/librosa",
+   "purpose": "Огибающая громкости, высота голоса (pyin) для анимации"
+  },
+  {
+   "id": "heartmula",
+   "name": "HeartMuLa-Studio",
+   "type": "программа",
+   "section": "audio",
+   "status": "изучить",
+   "url": "https://github.com/fspecii/HeartMuLa-Studio",
+   "purpose": "Генерация музыки",
+   "note": "Сначала проверить лицензию модели"
+  },
+  {
+   "id": "audio-libraries",
+   "name": "YouTube Audio Library, Pixabay, Mixkit",
+   "type": "сервис",
+   "section": "audio",
+   "status": "используем",
+   "url": "https://www.youtube.com/audiolibrary",
+   "purpose": "Музыка и звуки без претензий по правам"
+  },
+  {
+   "id": "codex-image",
+   "name": "Codex CLI image generation",
+   "type": "сервис",
+   "section": "image-gen",
+   "status": "используем",
+   "url": "https://github.com/openai/codex",
+   "purpose": "Кадры, текстуры, листы поз по референсам из CLI"
+  },
+  {
+   "id": "gemini-app",
+   "name": "Gemini app (Nano Banana, Veo)",
+   "type": "сервис",
+   "section": "video-gen",
+   "status": "пробовать",
+   "url": "https://gemini.google.com/",
+   "purpose": "Картинки и 10-секундные видео со звуком по подписке",
+   "note": "Общий лимит; видео тратит его быстрее всего"
+  },
+  {
+   "id": "higgsfield",
+   "name": "Higgsfield (+ higgsfield-* скиллы)",
+   "type": "сервис",
+   "section": "video-gen",
+   "status": "изучить",
+   "url": "https://higgsfield.ai/",
+   "purpose": "Облачная генерация картинок и видео, обложки, explainer",
+   "note": "Платно, только с подтверждением"
+  },
+  {
+   "id": "heygen",
+   "name": "HeyGen",
+   "type": "сервис",
+   "section": "video-gen",
+   "status": "изучить",
+   "url": "https://www.heygen.com/",
+   "purpose": "Видео с ведущим-аватаром",
+   "note": "Платно"
+  },
+  {
+   "id": "canva",
+   "name": "Canva",
+   "type": "сервис",
+   "section": "image-gen",
+   "status": "изучить",
+   "url": "https://www.canva.com/",
+   "purpose": "Дизайн и графика"
+  },
+  {
+   "id": "dreamina-kling-pixverse",
+   "name": "Dreamina, Kling, PixVerse",
+   "type": "сервис",
+   "section": "video-gen",
+   "status": "изучить",
+   "url": "https://dreamina.capcut.com/",
+   "purpose": "Анимация кадров (image → video)",
+   "note": "Бесплатные кредиты ограничены"
+  },
+  {
+   "id": "fal-ai",
+   "name": "fal.ai (ecc:fal-ai-media)",
+   "type": "сервис",
+   "section": "video-gen",
+   "status": "изучить",
+   "url": "https://fal.ai/",
+   "purpose": "API к десяткам моделей картинок, видео и звука",
+   "note": "Платно"
+  },
+  {
+   "id": "archives-registry",
+   "name": "Реестр архивов (88 источников)",
+   "type": "гайд",
+   "section": "sources",
+   "status": "используем",
+   "url": "catalog/archives.csv",
+   "purpose": "Открытые архивы картинок, видео и звука с профилем прав",
+   "note": "Таблица ниже"
+  },
+  {
+   "id": "wikimedia-api",
+   "name": "Wikipedia / Wikimedia Commons API",
+   "type": "сервис",
+   "section": "sources",
+   "status": "используем",
+   "url": "https://commons.wikimedia.org/w/api.php",
+   "purpose": "Факты и PD-картинки с автором и лицензией",
+   "note": "scripts/archives.py"
+  },
+  {
+   "id": "sourcelibrary",
+   "name": "Source Library MCP",
+   "type": "MCP",
+   "section": "sources",
+   "status": "установлен",
+   "url": "https://sourcelibrary.org/",
+   "purpose": "Редкие исторические книги с переводами и иллюстрациями"
+  },
+  {
+   "id": "pubmed",
+   "name": "PubMed / PMC",
+   "type": "MCP",
+   "section": "sources",
+   "status": "установлен",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/",
+   "purpose": "Научные статьи для фактчекинга"
+  },
+  {
+   "id": "video-analyzer",
+   "name": "mcp-video-analyzer",
+   "type": "MCP",
+   "section": "research",
+   "status": "используем",
+   "url": "https://www.npmjs.com/package/mcp-video-analyzer",
+   "purpose": "Разбор видео по ссылке: транскрипт, ключевые кадры, OCR",
+   "note": "OCR всегда с ocrLanguage rus+eng"
+  },
+  {
+   "id": "vlm-qwen",
+   "name": "Qwen3-VL (scripts/vlm_ask.py)",
+   "type": "модель",
+   "section": "research",
+   "status": "установлен",
+   "url": "https://github.com/QwenLM/Qwen3-VL",
+   "purpose": "Локально спросить модель о кадрах видео"
+  },
+  {
+   "id": "tavily",
+   "name": "Tavily",
+   "type": "MCP",
+   "section": "research",
+   "status": "используем",
+   "url": "https://tavily.com/",
+   "purpose": "Веб-поиск и извлечение страниц для агента"
+  },
+  {
+   "id": "notebooklm",
+   "name": "NotebookLM (+ notebooklm-py)",
+   "type": "сервис",
+   "section": "research",
+   "status": "пробовать",
+   "url": "https://github.com/teng-lin/notebooklm-py",
+   "purpose": "База знаний по материалам; принимает ссылки YouTube"
+  },
+  {
+   "id": "hyperresearch",
+   "name": "hyperresearch",
+   "type": "программа",
+   "section": "research",
+   "status": "изучить",
+   "url": "https://github.com/jordan-gibbs/hyperresearch",
+   "purpose": "Глубокий веб-ресёрч агентом"
+  },
+  {
+   "id": "humanizer-ru",
+   "name": "humanizer-ru",
+   "type": "скилл",
+   "section": "research",
+   "status": "изучить",
+   "url": "https://github.com/ilyautov/humanizer-ru",
+   "purpose": "Делает русский текст менее «машинным»"
+  },
+  {
+   "id": "head-of-content",
+   "name": "head-of-content",
+   "type": "скилл",
+   "section": "publish",
+   "status": "отклонён",
+   "url": "https://github.com/bradautomates/head-of-content",
+   "purpose": "Контент-система для соцсетей",
+   "note": "Работает через внешние API"
+  },
+  {
+   "id": "youtube-mcp",
+   "name": "YouTube Studio MCP",
+   "type": "MCP",
+   "section": "publish",
+   "status": "используем",
+   "url": "https://www.npmjs.com/package/youtube-studio-mcp",
+   "purpose": "Загрузка, метаданные, аналитика канала",
+   "note": "OAuth на машине; токены не коммитить"
+  },
+  {
+   "id": "vidiq-metricool",
+   "name": "vidIQ, Metricool",
+   "type": "сервис",
+   "section": "publish",
+   "status": "изучить",
+   "url": "https://vidiq.com/",
+   "purpose": "Идеи, SEO YouTube, планирование постов"
+  },
+  {
+   "id": "claude-seo",
+   "name": "claude-seo, openseo",
+   "type": "плагин",
+   "section": "publish",
+   "status": "установлен",
+   "url": "https://github.com/AgriciDaniel/claude-seo",
+   "purpose": "SEO и видимость контента"
+  },
+  {
+   "id": "claude-code",
+   "name": "Claude Code",
+   "type": "программа",
+   "section": "agents",
+   "status": "используем",
+   "url": "https://github.com/anthropics/claude-code",
+   "purpose": "Основной агент: код ролика, сборка, проверка",
+   "note": "Инструкции — CLAUDE.md"
+  },
+  {
+   "id": "codex-cli",
+   "name": "Codex CLI",
+   "type": "программа",
+   "section": "agents",
+   "status": "используем",
+   "url": "https://github.com/openai/codex",
+   "purpose": "Второй агент; читает AGENTS.md и .agents/skills"
+  },
+  {
+   "id": "hermes",
+   "name": "Hermes Agent",
+   "type": "программа",
+   "section": "agents",
+   "status": "используем",
+   "url": "https://github.com/NousResearch/hermes-agent",
+   "purpose": "Фоновый помощник: ресёрч, поиск ассетов, установки"
+  },
+  {
+   "id": "superpowers-ecc",
+   "name": "Superpowers, ECC",
+   "type": "плагин",
+   "section": "agents",
+   "status": "установлен",
+   "url": "https://github.com/obra/superpowers",
+   "purpose": "Процессы агента; в ECC есть manim-video, remotion-video-creation, video-editing, videodb"
+  },
+  {
+   "id": "anthropic-skills",
+   "name": "document-skills, example-skills",
+   "type": "плагин",
+   "section": "agents",
+   "status": "установлен",
+   "url": "https://github.com/anthropics/skills",
+   "purpose": "pdf/docx/pptx/xlsx, canvas-design, algorithmic-art, slack-gif-creator"
+  },
+  {
+   "id": "claude-mem",
+   "name": "claude-mem",
+   "type": "плагин",
+   "section": "agents",
+   "status": "используем",
+   "url": "https://github.com/thedotmack/claude-mem",
+   "purpose": "Память агента между сессиями"
+  },
+  {
+   "id": "vetting-skills",
+   "name": "SkillSpector + SkillEvaluator (vetting-skills)",
+   "type": "скилл",
+   "section": "agents",
+   "status": "используем",
+   "url": "https://github.com/NVIDIA/SkillSpector",
+   "purpose": "Проверка чужого скилла перед установкой",
+   "note": "Правило: ставим только после проверки"
+  },
+  {
+   "id": "colab",
+   "name": "Google Colab (T4 / TPU v5e)",
+   "type": "сервис",
+   "section": "agents",
+   "status": "используем",
+   "url": "https://colab.research.google.com/",
+   "purpose": "T4 15 ГБ VRAM для тяжёлых моделей; TPU-среда — 24 CPU для пакетного рендера",
+   "note": "colab/clip_factory.ipynb"
+  },
+  {
+   "id": "fff",
+   "name": "FFF MCP",
+   "type": "MCP",
+   "section": "agents",
+   "status": "используем",
+   "url": "https://github.com/dmtrKovalenko/fff.nvim",
+   "purpose": "Быстрый поиск файлов и текста для агента"
+  },
+  {
+   "id": "agent-reach",
+   "name": "agent-reach",
+   "type": "скилл",
+   "section": "research",
+   "status": "установлен",
+   "url": "https://github.com/Panniantong/Agent-Reach",
+   "purpose": "Доступ агента к соцсетям и площадкам для ресёрча"
+  },
+  {
+   "id": "n8n-mcp",
+   "name": "n8n-mcp",
+   "type": "MCP",
+   "section": "agents",
+   "status": "изучить",
+   "url": "https://github.com/czlonkowski/n8n-mcp",
+   "purpose": "Автоматизации n8n из агента"
+  },
+  {
+   "id": "clip-py",
+   "name": "clip.py",
+   "type": "наш скрипт",
+   "section": "video-edit",
+   "status": "используем",
+   "url": "clip.py",
+   "purpose": "Длинное видео → вертикальные Shorts: транскрипт, выбор фрагментов, кадрирование по лицу, субтитры, QA"
+  },
+  {
+   "id": "archives-py",
+   "name": "scripts/archives.py",
+   "type": "наш скрипт",
+   "section": "sources",
+   "status": "используем",
+   "url": "scripts/archives.py",
+   "purpose": "Поиск по открытым архивам, скачивание только свободного с .json (источник, лицензия, автор)"
+  },
+  {
+   "id": "paper-prep",
+   "name": "scripts/paper_prep.py",
+   "type": "наш скрипт",
+   "section": "image-edit",
+   "status": "используем",
+   "url": "scripts/paper_prep.py",
+   "purpose": "Подготовка архивных картинок для бумажного коллажа: апскейл, маска, глубина, слои LaMa"
+  },
+  {
+   "id": "matte-py",
+   "name": "scripts/matte.py",
+   "type": "наш скрипт",
+   "section": "image-edit",
+   "status": "используем",
+   "url": "scripts/matte.py",
+   "purpose": "Чистая вырезка на сером фоне: rembg → тримап → PyMatting"
+  },
+  {
+   "id": "trace-lines",
+   "name": "scripts/trace_lines.py",
+   "type": "наш скрипт",
+   "section": "motion",
+   "status": "используем",
+   "url": "scripts/trace_lines.py",
+   "purpose": "Штриховой рисунок → упорядоченные штрихи (JSON) для прорисовки пером"
+  },
+  {
+   "id": "bed-gen",
+   "name": "scripts/bed_gen.py",
+   "type": "наш скрипт",
+   "section": "audio",
+   "status": "используем",
+   "url": "scripts/bed_gen.py",
+   "purpose": "Музыкальная подложка синтезом кодом (дрон, музыкальная шкатулка, тиканье)"
+  },
+  {
+   "id": "el-tts",
+   "name": "scripts/el_tts.py",
+   "type": "наш скрипт",
+   "section": "voice",
+   "status": "используем",
+   "url": "scripts/el_tts.py",
+   "purpose": "ElevenLabs TTS → mp3 + words.json с таймингами слов"
+  },
+  {
+   "id": "tts-fit",
+   "name": "scripts/tts_fit.py",
+   "type": "наш скрипт",
+   "section": "voice",
+   "status": "используем",
+   "url": "scripts/tts_fit.py",
+   "purpose": "Дубляж на другой язык поверх готовой анимации: каждая фраза встаёт на свой таймкод"
+  },
+  {
+   "id": "niche-scan",
+   "name": "scripts/niche_scan.py",
+   "type": "наш скрипт",
+   "section": "research",
+   "status": "используем",
+   "url": "scripts/niche_scan.py",
+   "purpose": "Скан ниши через YouTube API: малые каналы с большими просмотрами"
+  },
+  {
+   "id": "vlm-ask",
+   "name": "scripts/vlm_ask.py",
+   "type": "наш скрипт",
+   "section": "research",
+   "status": "установлен",
+   "url": "scripts/vlm_ask.py",
+   "purpose": "Вопрос локальной VLM о кадрах видео"
+  },
+  {
+   "id": "studio-doctor",
+   "name": "scripts/studio_doctor.py",
+   "type": "наш скрипт",
+   "section": "agents",
+   "status": "используем",
+   "url": "scripts/studio_doctor.py",
+   "purpose": "Проверка окружения без установки"
+  },
+  {
+   "id": "catalog-py",
+   "name": "scripts/catalog.py",
+   "type": "наш скрипт",
+   "section": "agents",
+   "status": "используем",
+   "url": "scripts/catalog.py",
+   "purpose": "Этот каталог: сборка CATALOG.md, поиск, проверка"
+  },
+  {
+   "id": "agent-stack-install",
+   "name": "agent-stack/install.py",
+   "type": "наш скрипт",
+   "section": "agents",
+   "status": "используем",
+   "url": "agent-stack/install.py",
+   "purpose": "Ставит скиллы на закреплённых ревизиях в .agents/skills"
+  },
+  {
+   "id": "youtube-auth",
+   "name": "scripts/youtube_auth.py",
+   "type": "наш скрипт",
+   "section": "publish",
+   "status": "используем",
+   "url": "scripts/youtube_auth.py",
+   "purpose": "Ручной вход YouTube MCP без браузера (WSL)"
+  }
+ ]
+}

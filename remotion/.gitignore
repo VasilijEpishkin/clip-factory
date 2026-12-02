@@ -1,2 +1,7 @@
 node_modules/
 out/qa/
+# Private episode work stays local (see src/local/, public/<episode>/)
+src/local/
+public/*
+!public/audio/
+!public/textures/

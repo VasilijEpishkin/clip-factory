@@ -1,0 +1,88 @@
+id,category,name,url,description,rights_profile,priority,api_type,api_reference,original_source,verification_status
+AR-001,Универсальные архивы,Wikimedia Commons,https://commons.wikimedia.org/,"Фото, иллюстрации, карты, видео и аудио",mixed,high,Action API / REST,https://www.mediawiki.org/wiki/API:Main_page,yes,not_live_verified
+AR-002,Универсальные архивы,The Public Domain Review,https://publicdomainreview.org/,"Редкие исторические иллюстрации, книги и фильмы; редакционные подборки",open_subset,high,,,yes,not_live_verified
+AR-003,Универсальные архивы,Internet Archive,https://archive.org/,"Книги, кинохроника, аудио, журналы и документы",mixed,high,API,https://archive.org/developers/,yes,not_live_verified
+AR-004,Универсальные архивы,Public Domain Image Archive,https://pdimagearchive.org/,Курируемая коллекция исторической графики и фотографий,open_subset,high,,,no,not_live_verified
+AR-005,Универсальные архивы,Openverse,https://openverse.org/,Поиск открыто лицензированных изображений и аудио по разным коллекциям,mixed,high,REST,https://api.openverse.org/v1/,no,not_live_verified
+AR-006,Универсальные архивы,Smithsonian Open Access,https://www.si.edu/openaccess,"Научные, исторические, художественные и 3D-объекты из открытой коллекции",open_subset,high,API,https://www.si.edu/openaccess,no,not_live_verified
+AR-007,Универсальные архивы,Europeana,https://www.europeana.eu/,Агрегатор европейского культурного наследия,mixed,high,API / IIIF,https://pro.europeana.eu/page/apis,no,not_live_verified
+AR-008,Универсальные архивы,Library of Congress — Free to Use,https://www.loc.gov/free-to-use/,"Подборки исторических фотографий, плакатов и документов для свободного использования",open_subset,high,JSON API,https://www.loc.gov/apis/,no,not_live_verified
+AR-009,Универсальные архивы,Digital Public Library of America,https://dp.la/,"Агрегатор американских библиотек, музеев и архивов",mixed,medium,,,no,not_live_verified
+AR-010,Универсальные архивы,PICRYL,https://picryl.com/,"Поиск исторических изображений, документов и видео",mixed,medium,,,no,not_live_verified
+AR-011,Универсальные архивы,Flickr Commons,https://www.flickr.com/commons,Исторические фотографии из учреждений по всему миру,mixed,medium,,,no,not_live_verified
+AR-012,Универсальные архивы,PastTrace,https://pasttrace.com/,"Поиск исторических фильмов, фотографий и карт; адрес требует проверки",mixed,medium,,,no,not_live_verified
+AR-013,Универсальные архивы,Inside Out Library,https://www.insideoutlibrary.com/,Иллюстрации из оцифрованных старинных книг; адрес требует проверки,open_subset,medium,,,no,not_live_verified
+AR-014,"Наука, медицина и природа",Wellcome Collection,https://wellcomecollection.org/collections,"История медицины, анатомия, фармация и биология",mixed,high,API / IIIF,https://developers.wellcomecollection.org/,yes,not_live_verified
+AR-015,"Наука, медицина и природа",Science History Institute,https://digital.sciencehistory.org/,"История химии, науки, алхимии и промышленности",mixed,high,IIIF,https://digital.sciencehistory.org/,yes,not_live_verified
+AR-016,"Наука, медицина и природа",Biodiversity Heritage Library,https://www.biodiversitylibrary.org/,"Ботаника, зоология, микология, естественно-научные атласы и книги",mixed,high,API,https://www.biodiversitylibrary.org/,no,not_live_verified
+AR-017,"Наука, медицина и природа",National Library of Medicine,https://collections.nlm.nih.gov/,"История медицины, хирургии и фармакологии",mixed,high,,,no,not_live_verified
+AR-018,"Наука, медицина и природа",Images from the History of Medicine,https://www.nlm.nih.gov/hmd/ihm/index.html,Исторические медицинские иллюстрации и фотографии,mixed,medium,,,no,not_live_verified
+AR-019,"Наука, медицина и природа",Medical Heritage Library,https://archive.org/details/medicalheritagelibrary,Исторические медицинские книги и трактаты,mixed,medium,,,no,not_live_verified
+AR-020,"Наука, медицина и природа",Linda Hall Library,https://digital.lindahall.org/,"История науки, астрономии и инженерии",mixed,high,,,no,not_live_verified
+AR-021,"Наука, медицина и природа",Science Museum Group,https://collection.sciencemuseumgroup.org.uk/,"Научные приборы, технологии и лабораторное оборудование",mixed,medium,,,no,not_live_verified
+AR-022,"Наука, медицина и природа",Smithsonian Digital Library,https://library.si.edu/digital-library,"Научные книги, атласы и технические каталоги",mixed,medium,,,no,not_live_verified
+AR-023,"Наука, медицина и природа",CDC Public Health Image Library,https://phil.cdc.gov/,"Микробиология, вирусология, медицинская фотография",mixed,medium,,,no,not_live_verified
+AR-024,"Наука, медицина и природа",NASA Image and Video Library,https://images.nasa.gov/,"Космос, астрономия, эксперименты, фото и видео",mixed,high,API,https://images.nasa.gov/,no,not_live_verified
+AR-025,"Наука, медицина и природа",NOAA Photo Library,https://photolib.noaa.gov/,"Океанология, климат и морская биология",mixed,medium,,,no,not_live_verified
+AR-026,"Наука, медицина и природа",USGS Multimedia Gallery,https://www.usgs.gov/products/multimedia-gallery,"Геология, минералы, природные процессы и карты",mixed,medium,,,no,not_live_verified
+AR-027,"Наука, медицина и природа",History of Science Museum — Oxford,https://www.hsm.ox.ac.uk/,Исторические научные инструменты и коллекции,mixed,medium,,,no,not_live_verified
+AR-028,"Рукописи, алхимия, мифология и философия",Source Library,https://sourcelibrary.org/,"Исторические рукописи, алхимия, философия и герметизм; OCR и переводы сверять с оригиналом",mixed,high,,,yes,not_live_verified
+AR-029,"Рукописи, алхимия, мифология и философия",The Chymistry of Isaac Newton,https://newton.dlib.indiana.edu/,Алхимические рукописи и лабораторные записи Ньютона,mixed,medium,,,no,not_live_verified
+AR-030,"Рукописи, алхимия, мифология и философия",e-rara,https://www.e-rara.ch/,Редкие печатные книги XV–XIX веков,mixed,medium,,,no,not_live_verified
+AR-031,"Рукописи, алхимия, мифология и философия",e-codices,https://www.e-codices.ch/,Средневековые иллюстрированные рукописи,mixed,medium,,,no,not_live_verified
+AR-032,"Рукописи, алхимия, мифология и философия",e-manuscripta,https://www.e-manuscripta.ch/,Исторические рукописи и письма,mixed,medium,,,no,not_live_verified
+AR-033,"Рукописи, алхимия, мифология и философия",Biblissima,https://portail.biblissima.fr/,"Средневековые книги, рукописи и связанные метаданные",mixed,medium,,,no,not_live_verified
+AR-034,"Рукописи, алхимия, мифология и философия",Digital Vatican Library,https://digi.vatlib.it/,Оцифрованные рукописи Ватиканской библиотеки,mixed,medium,,,no,not_live_verified
+AR-035,"Рукописи, алхимия, мифология и философия",Digital Bodleian,https://digital.bodleian.ox.ac.uk/,Редкие книги и рукописи Оксфорда,mixed,medium,,,no,not_live_verified
+AR-036,"Рукописи, алхимия, мифология и философия",Cambridge Digital Library,https://cudl.lib.cam.ac.uk/,"Научные, религиозные и исторические рукописи",mixed,medium,,,no,not_live_verified
+AR-037,"Рукописи, алхимия, мифология и философия",Yale Digital Collections,https://collections.library.yale.edu/,"Редкие рукописи, включая манускрипт Войнича",mixed,medium,,,no,not_live_verified
+AR-038,"Рукописи, алхимия, мифология и философия",The Newton Project,https://www.newtonproject.ox.ac.uk/,"Научные, философские и теологические труды Ньютона",mixed,medium,,,no,not_live_verified
+AR-039,"Рукописи, алхимия, мифология и философия",Perseus Digital Library,https://www.perseus.tufts.edu/,"Античная литература, история и мифология",mixed,medium,,,no,not_live_verified
+AR-040,"Рукописи, алхимия, мифология и философия",Sacred Texts Archive,https://sacred-texts.com/,"Религии, мифология, фольклор и эзотерические тексты",mixed,medium,,,no,not_live_verified
+AR-041,"Искусство, гравюры и иллюстрации",Artvee,https://artvee.com/,"Классическая живопись, плакаты и иллюстрации",open_subset,high,,,no,not_live_verified
+AR-042,"Искусство, гравюры и иллюстрации",Old Book Illustrations,https://www.oldbookillustrations.com/,Иллюстрации из старинных книг,mixed,high,,,no,not_live_verified
+AR-043,"Искусство, гравюры и иллюстрации",Rawpixel Public Domain,https://www.rawpixel.com/public-domain,Винтажные изображения и обработанные исторические иллюстрации; проверять конкретную версию,open_subset,medium,,,no,not_live_verified
+AR-044,"Искусство, гравюры и иллюстрации",The Met Open Access,https://www.metmuseum.org/hubs/open-access,"Мировое искусство, гравюры и исторические артефакты",open_subset,high,REST,https://metmuseum.github.io/,no,not_live_verified
+AR-045,"Искусство, гравюры и иллюстрации",Rijksmuseum,https://www.rijksmuseum.nl/en/collection,"Живопись, гравюры и исторические предметы",mixed,high,,,no,not_live_verified
+AR-046,"Искусство, гравюры и иллюстрации",Getty Museum,https://www.getty.edu/art/collection/,"Искусство, рукописи и фотографии",mixed,medium,,,no,not_live_verified
+AR-047,"Искусство, гравюры и иллюстрации",Art Institute of Chicago,https://www.artic.edu/collection,"Живопись, графика и плакаты",mixed,high,REST / IIIF,https://api.artic.edu/docs/,no,not_live_verified
+AR-048,"Искусство, гравюры и иллюстрации",Cleveland Museum of Art,https://www.clevelandart.org/open-access,Открытая коллекция исторического и классического искусства,open_subset,high,,,no,not_live_verified
+AR-049,"Искусство, гравюры и иллюстрации",National Gallery of Art,https://www.nga.gov/,Европейская и американская живопись и графика,mixed,medium,,,no,not_live_verified
+AR-050,"Искусство, гравюры и иллюстрации",Paris Musées,https://www.parismuseescollections.paris.fr/,"Французское искусство, история и музейные объекты",mixed,medium,,,no,not_live_verified
+AR-051,"Искусство, гравюры и иллюстрации",SMK Open,https://open.smk.dk/,Европейское классическое искусство,mixed,medium,,,no,not_live_verified
+AR-052,"Искусство, гравюры и иллюстрации",Yale LUX,https://lux.collections.yale.edu/,"Искусство, рукописи, природные и культурные объекты",mixed,medium,,,no,not_live_verified
+AR-053,"Искусство, гравюры и иллюстрации",Open Art Archive,https://openartarchive.com/,Агрегатор исторических произведений искусства; адрес требует проверки,open_subset,medium,,,no,not_live_verified
+AR-054,"Фотографии, книги, карты и документы",Gallica,https://gallica.bnf.fr/,"Французская национальная библиотека: книги, пресса, фотографии и карты",mixed,high,API / IIIF,https://gallica.bnf.fr/,no,not_live_verified
+AR-055,"Фотографии, книги, карты и документы",NYPL Digital Collections,https://digitalcollections.nypl.org/,"Исторические фотографии, книги, карты и печатная графика",mixed,high,API,https://api.repo.nypl.org/,no,not_live_verified
+AR-056,"Фотографии, книги, карты и документы",Harvard Digital Collections,https://library.harvard.edu/digital-collections,Исторические и научные документы,mixed,medium,,,no,not_live_verified
+AR-057,"Фотографии, книги, карты и документы",David Rumsey Map Collection,https://www.davidrumsey.com/,Исторические карты и атласы,mixed,medium,,,no,not_live_verified
+AR-058,"Фотографии, книги, карты и документы",Deutsche Digitale Bibliothek,https://www.deutsche-digitale-bibliothek.de/,Немецкие исторические архивы,mixed,medium,,,no,not_live_verified
+AR-059,"Фотографии, книги, карты и документы",Polona,https://polona.pl/,"Польские книги, фотографии и документы",mixed,medium,,,no,not_live_verified
+AR-060,"Фотографии, книги, карты и документы",Trove,https://trove.nla.gov.au/,"Австралийские архивы, газеты и фотографии",mixed,medium,,,no,not_live_verified
+AR-061,"Фотографии, книги, карты и документы",HathiTrust,https://www.hathitrust.org/,Оцифрованные исторические книги; часть доступа ограничена,mixed,medium,,,no,not_live_verified
+AR-062,"Фотографии, книги, карты и документы",Project Gutenberg,https://www.gutenberg.org/,Классическая литература и исторические тексты; права зависят от юрисдикции,mixed,medium,,,no,not_live_verified
+AR-063,"Фотографии, книги, карты и документы",НЭБ,https://rusneb.ru/,Российские исторические книги и документы,mixed,medium,,,no,not_live_verified
+AR-064,"Фотографии, книги, карты и документы",Президентская библиотека,https://www.prlib.ru/,"История России, документы и фотографии",mixed,medium,,,no,not_live_verified
+AR-065,Видео и кинохроника,Prelinger Archives,https://archive.org/details/prelinger,"Ретро-реклама, образовательные и промышленные фильмы",mixed,high,,,no,not_live_verified
+AR-066,Видео и кинохроника,FedFlix,https://archive.org/details/FedFlix,Исторические фильмы государственных ведомств США,mixed,high,,,no,not_live_verified
+AR-067,Видео и кинохроника,US National Archives,https://catalog.archives.gov/,"Документальная кинохроника, фотографии и государственные документы",mixed,high,,,no,not_live_verified
+AR-068,Видео и кинохроника,National Screening Room,https://www.loc.gov/collections/national-screening-room/,История кинематографа и редкие фильмы,mixed,high,,,no,not_live_verified
+AR-069,Видео и кинохроника,Internet Archive Moving Images,https://archive.org/details/movies,"Кино, мультфильмы и документальные материалы",mixed,high,,,no,not_live_verified
+AR-070,Видео и кинохроника,European Film Gateway,https://www.europeanfilmgateway.eu/,История европейского кинематографа,mixed,medium,,,no,not_live_verified
+AR-071,Видео и кинохроника,DVIDS,https://www.dvidshub.net/,Документальные и военные съёмки США,mixed,medium,,,no,not_live_verified
+AR-072,Видео и кинохроника,Find Any Footage,https://findanyfootage.com/,Поиск кинохроники Public Domain; адрес требует проверки,open_subset,medium,,,no,not_live_verified
+AR-073,Видео и кинохроника,British Pathé,https://www.britishpathe.com/,Исторические киножурналы и хроника; преимущественно лицензируемые материалы,restricted,reference_only,,,no,not_live_verified
+AR-074,Аудио и звуки,Citizen DJ,https://citizen-dj.labs.loc.gov/,Архивные звуки и музыкальные семплы,mixed,medium,,,no,not_live_verified
+AR-075,Аудио и звуки,National Jukebox,https://www.loc.gov/collections/national-jukebox/,Исторические музыкальные записи,mixed,medium,,,no,not_live_verified
+AR-076,Аудио и звуки,UCSB Cylinder Audio Archive,https://cylinders.library.ucsb.edu/,Ранние звукозаписи на фонографических цилиндрах,mixed,medium,,,no,not_live_verified
+AR-077,Аудио и звуки,LibriVox,https://librivox.org/,Аудиокниги в общественном достоянии в США; проверять другие юрисдикции,open_subset,medium,,,no,not_live_verified
+AR-078,Аудио и звуки,Musopen,https://musopen.org/,Классическая музыка и ноты; проверять права записи отдельно от композиции,mixed,medium,,,no,not_live_verified
+AR-079,Аудио и звуки,Freesound,https://freesound.org/,Звуковые эффекты и семплы с разными лицензиями,mixed,medium,,,no,not_live_verified
+AR-080,Аудио и звуки,Internet Archive Audio,https://archive.org/details/audio,"Музыка, радио и исторические аудиозаписи",mixed,medium,,,no,not_live_verified
+AR-081,Каталоги для расширения реестра,Public Domain Review — Sources,https://publicdomainreview.org/sources/,Список учреждений и источников для расширения поиска,directory,discovery,,,no,not_live_verified
+AR-082,Каталоги для расширения реестра,Public Domain Image Archive — Sources,https://pdimagearchive.org/sources/,Перечень источников изображений; проверить доступность страницы,directory,discovery,,,no,not_live_verified
+AR-083,Каталоги для расширения реестра,Source Library — Sources,https://sourcelibrary.org/about/sources,Перечень библиотек и коллекций; проверить доступность страницы,directory,discovery,,,no,not_live_verified
+AR-084,Каталоги для расширения реестра,Openverse — Sources,https://openverse.org/sources,Перечень поставщиков открытого контента,directory,discovery,,,no,not_live_verified
+AR-085,Каталоги для расширения реестра,Wikimedia — Free media resources,https://commons.wikimedia.org/wiki/Commons:Free_media_resources,Каталог внешних свободных медиаресурсов,directory,discovery,,,no,not_live_verified
+AR-086,Каталоги для расширения реестра,Biblissima — IIIF collections,https://iiif.biblissima.fr/collections/,Каталог IIIF-совместимых коллекций и рукописей,directory,discovery,,,no,not_live_verified
+AR-087,Каталоги для расширения реестра,PastTrace — Sources,https://pasttrace.com/sources,Каталог источников исторических материалов; проверить доступность страницы,directory,discovery,,,no,not_live_verified

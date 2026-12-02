@@ -2,7 +2,7 @@
 
 **Срез:** 11 ноября 2026. **Статус:** изучены публичные README и исходные репозитории, **ничего из этого списка не устанавливалось и не тестировалось в Clip Factory**. [Официальные результаты конкурса](https://comfy.org/open-source-higgsfield), объявлены 10.11.2026.
 
-**Машинный каталог:** [research-open-source-higgsfield-2026.json](../studio-addons/research-open-source-higgsfield-2026.json). В нём все 16 уникальных проектов, включая назначение, вход/выход, тип интеграции и ограничения.
+**Машинный каталог:** [catalog/tools.json](../../catalog/tools.json). В нём все 16 уникальных проектов, включая назначение, вход/выход, тип интеграции и ограничения.
 
 ## Как читать этот каталог
 
@@ -36,7 +36,7 @@
 | [Henge](https://github.com/alisson-anjos/Henge) | Переносить движение и заменять персонажей в исходном видео | Guide video + character refs → shots → swap/motion → сборка | **Приоритет для работы с персонажами**, есть MCP и shot-by-shot redo |
 | [H3 Audio Retake Studio](https://github.com/Nebuluss/H3-AudioRetake-studio) | Исправлять отдельные реплики и синхронизацию губ в готовом видео | Waveform selection, voice take, local lip repair | Полезен для точечной постобработки; ранняя экспериментальная версия |
 
-**Внимание — два FreeField:** [`droppedmyza/freefield`](https://github.com/droppedmyza/freefield) уже внесён в `studio-addons/catalog.json`. Это **другой** продукт — библиотека сравнительно компактных видеоэффектов/пресетов. Новый конкурсный `neuregex/freefield` — большая система app-manifest + workflow. Названия похожи, **не объединять** записи или инструкции установки.
+**Внимание — два FreeField:** [`droppedmyza/freefield`](https://github.com/droppedmyza/freefield) уже внесён в `catalog/tools.json`. Это **другой** продукт — библиотека сравнительно компактных видеоэффектов/пресетов. Новый конкурсный `neuregex/freefield` — большая система app-manifest + workflow. Названия похожи, **не объединять** записи или инструкции установки.
 
 ### Проверенные технические ограничения, важные для выбора
 - **Paint a Plate:** README рекомендует **32 ГБ VRAM и более**, модели около **60 ГБ**; рассчитан на тяжёлые VFX-шоты и EXR/цветоуправление.
@@ -126,4 +126,4 @@ decision: "оставить в каталоге до теста"
 5. Запускать установку только после разрешения; custom nodes запускать изолированно.
 6. После пилота сохранить короткую карточку результата и обновить статус.
 
-**Исходные каталоги Clip Factory:** [основные дополнительные программы](../studio-addons/catalog.json), [прочие программы](../studio-addons/media-tools.json), [агентный справочник](AGENT_HANDBOOK.md).
+**Каталог Clip Factory:** [CATALOG.md](../../CATALOG.md), [агентный справочник](../AGENT_HANDBOOK.md).
