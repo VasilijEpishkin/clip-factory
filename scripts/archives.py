@@ -2,14 +2,15 @@
 Usage:
   python3 scripts/archives.py search <source|all> "<query>" [--limit 10] [--download DIR]   # all = every source in parallel
   python3 scripts/archives.py harvest-shi      # Science History OAI-PMH -> work/research/archives/shi.jsonl (their search is bot-walled)
-Sources: wellcome, met, cleveland, nasa, ia (Internet Archive texts before 1930), iav (IA films: Prelinger, FedFlix), shi (Science History, local index), sourcelibrary,
+Sources: wellcome, met, cleveland, rijks, nga, nasa, ia (Internet Archive texts before 1930), iav (IA films: Prelinger, FedFlix), shi (Science History, local index), sourcelibrary,
 commons (Wikimedia Commons), si (Smithsonian), europeana, bhl. Keys in .env. All via API (loc.gov API sits behind a Cloudflare challenge, 2026-12-01); open a browser only for sites without one, and close the tab after.
 sourcelibrary: originals are public domain, but its translations are CC BY-NC-SA -> quotes only (docs/guides/archive-sources.md)."""
-import json, os, re, sys, urllib.parse, urllib.request
+import csv, json, os, re, sys, urllib.parse, urllib.request
 
 UA = {"User-Agent": "clip-factory-research/1.0"}
-SOURCES = ("wellcome", "met", "cleveland", "nasa", "ia", "iav", "shi", "sourcelibrary", "commons", "si", "europeana", "bhl")
+SOURCES = ("wellcome", "met", "cleveland", "rijks", "nga", "nasa", "ia", "iav", "shi", "sourcelibrary", "commons", "si", "europeana", "bhl")
 SHI = "work/research/archives/shi.jsonl"
+NGA_DIR = "work/research/archives/nga"
 # Usable on a monetized channel. Anything else (NC, ND, in copyright, unknown) is skipped.
 FREE = ("pdm", "cc-0", "cc-by", "publicdomain", "/noc-us/", "/nkc/", "/licenses/by/")
 
@@ -82,6 +83,59 @@ def cleveland(query, n):  # Cleveland Museum of Art Open Access, no key
     for r in get(q("https://openaccess-api.clevelandart.org/api/artworks/", q=query, cc0=1, has_image=1, limit=n))["data"]:
         yield dict(id=str(r["id"]), title=f"{r['title']} ({r.get('creation_date', '')})", license="cc-0",
                    image=r["images"]["web"]["url"], page=r["url"], credit="Cleveland Museum of Art")
+
+
+def rijks(query, n):  # Rijksmuseum Linked Art Search, no key; only explicitly marked PD/CC0 images
+    # object -> shows[VisualItem] (licence in subject_to) -> digitally_shown_by[DigitalObject] (image in access_point)
+    ld = lambda u: json.load(urllib.request.urlopen(urllib.request.Request(u, headers={**UA, "Accept": "application/ld+json"}), timeout=60))
+    d = get(q("https://data.rijksmuseum.nl/search/collection", title=query, imageAvailable="true"))
+    hits = 0
+    for ref in d.get("orderedItems", [])[:3 * n]:  # 3 requests per item: keep the scan short
+        try:
+            o = ld(ref["id"])
+            visual = ld(o["shows"][0]["id"])
+            lictext = " ".join(c.get("id", "") for r in visual.get("subject_to", []) for c in r.get("classified_as", [])).lower()
+            image = ld(visual["digitally_shown_by"][0]["id"])["access_point"][0]["id"]
+        except (KeyError, IndexError, urllib.error.HTTPError):
+            continue
+        title = next((x.get("content", "") for x in o.get("identified_by", []) if x.get("type") == "Name"), "")
+        if not any(x in lictext for x in ("creativecommons.org/publicdomain/zero", "creativecommons.org/publicdomain/mark", "rightsstatements.org/vocab/noc/")):
+            continue
+        yield dict(id=ref["id"].rsplit("/", 1)[-1], title=title,
+                   license="cc-0" if "zero" in lictext.lower() else "publicdomain", image=image,
+                   page=ref["id"], credit="Rijksmuseum")
+        hits += 1
+        if hits >= n: return
+
+
+def nga(query, n):  # NGA published CSVs cached locally; openaccess=1 images only
+    os.makedirs(NGA_DIR, exist_ok=True)
+    base = "https://raw.githubusercontent.com/NationalGalleryOfArt/opendata/main/data/"
+    files = {"objects.csv": "objects.csv", "published_images.csv": "published_images.csv"}
+    for name, filename in files.items():
+        path = os.path.join(NGA_DIR, name)
+        if not os.path.exists(path):
+            with urllib.request.urlopen(urllib.request.Request(base + filename, headers=UA), timeout=120) as r:
+                with open(path, "wb") as out: out.write(r.read())
+    objects = {}
+    with open(os.path.join(NGA_DIR, "objects.csv"), encoding="utf-8-sig", newline="") as f:
+        for row in csv.DictReader(f): objects[row.get("objectid", "")] = row
+    words = query.lower().split()
+    hits = 0
+    with open(os.path.join(NGA_DIR, "published_images.csv"), encoding="utf-8-sig", newline="") as f:
+        for image in csv.DictReader(f):
+            if image.get("openaccess") != "1": continue
+            obj = objects.get(image.get("depictstmsobjectid", ""), {})
+            title = obj.get("title", "")
+            if not title or not set(words) <= set(re.findall(r"\w+", title.lower())): continue  # whole words: "fan" must not match "enfant"
+            base_iiif = image.get("iiifurl", "").rstrip("/")
+            if not base_iiif: continue
+            image_url = base_iiif + "/full/!2400,2400/0/default.jpg"
+            oid = image.get("depictstmsobjectid", "")
+            yield dict(id=oid, title=title, license="cc-0", image=image_url,
+                       page=f"https://www.nga.gov/artworks/{oid}", credit="National Gallery of Art")
+            hits += 1
+            if hits >= n: return
 
 
 def sourcelibrary(query, n):
