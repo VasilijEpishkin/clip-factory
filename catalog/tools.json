@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "updated": "2026-12-02",
+ "updated": "2026-12-03",
  "tools": [
   {
    "id": "comfyui",
@@ -1832,6 +1832,17 @@
    "status": "используем",
    "url": "scripts/youtube_auth.py",
    "purpose": "Ручной вход YouTube MCP без браузера (WSL)"
+  },
+  {
+   "id": "collage-skill",
+   "name": "collage (prakhar2603/collage-skill)",
+   "type": "скилл",
+   "section": "motion",
+   "status": "установлен",
+   "url": "https://github.com/prakhar2603/collage-skill",
+   "purpose": "Бумажный коллаж-объяснялка на HyperFrames: факты из Википедии, картинки с Commons с атрибуцией, вырезка, анимация под слова голоса, карты Natural Earth, бумажные шорохи",
+   "note": "Проверен vetting-skills 03.12.2026 (замечания сканера ложные). Хорошая вырезка только на macOS, у нас вырезает paper_prep.py. В WSL node запускать с --network-family-autoselection-attempt-timeout=3000",
+   "install": "python3 agent-stack/install.py ."
   }
  ]
 }
