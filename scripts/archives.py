@@ -1,13 +1,14 @@
 """Search open archives and download only rights-free items, each with a .json sidecar (source, license, credit).
 Usage:
-  python3 scripts/archives.py search <source> "<query>" [--limit 10] [--download DIR]
+  python3 scripts/archives.py search <source|all> "<query>" [--limit 10] [--download DIR]   # all = every source in parallel
   python3 scripts/archives.py harvest-shi      # Science History OAI-PMH -> work/research/archives/shi.jsonl (their search is bot-walled)
-Sources: wellcome, met, nasa, ia (Internet Archive texts before 1930), shi (Science History, local index), sourcelibrary,
+Sources: wellcome, met, cleveland, nasa, ia (Internet Archive texts before 1930), iav (IA films: Prelinger, FedFlix), shi (Science History, local index), sourcelibrary,
 commons (Wikimedia Commons), si (Smithsonian), europeana, bhl. Keys in .env. All via API (loc.gov API sits behind a Cloudflare challenge, 2026-12-01); open a browser only for sites without one, and close the tab after.
 sourcelibrary: originals are public domain, but its translations are CC BY-NC-SA -> quotes only (docs/guides/archive-sources.md)."""
 import json, os, re, sys, urllib.parse, urllib.request
 
 UA = {"User-Agent": "clip-factory-research/1.0"}
+SOURCES = ("wellcome", "met", "cleveland", "nasa", "ia", "iav", "shi", "sourcelibrary", "commons", "si", "europeana", "bhl")
 SHI = "work/research/archives/shi.jsonl"
 # Usable on a monetized channel. Anything else (NC, ND, in copyright, unknown) is skipped.
 FREE = ("pdm", "cc-0", "cc-by", "publicdomain", "/noc-us/", "/nkc/", "/licenses/by/")
@@ -41,7 +42,10 @@ def met(query, n):
     ids = get(q("https://collectionapi.metmuseum.org/public/collection/v1.1/search",
                 q=query, isPublicDomain="true", hasImages="true", limit=n)).get("objectIDs") or []
     for i in ids[:n]:
-        o = get(f"https://collectionapi.metmuseum.org/public/collection/v1/objects/{i}")
+        try:
+            o = get(f"https://collectionapi.metmuseum.org/public/collection/v1/objects/{i}")
+        except urllib.error.HTTPError:  # the search index lists some withdrawn objects (404)
+            continue
         if o.get("primaryImage"):
             yield dict(id=str(i), title=f"{o['title']} ({o.get('objectDate', '')})", license="cc-0" if o["isPublicDomain"] else "",
                        image=o["primaryImage"], page=o["objectURL"], credit="The Metropolitan Museum of Art")
@@ -63,6 +67,21 @@ def ia(query, n):
         # US public domain by publication date (before 1930); the scan itself adds no new copyright in the US.
         yield dict(id=r["identifier"], title=f"{r.get('title', '')} ({r.get('year', '')})", license="publicdomain-us-pre1930",
                    image="", page=f"https://archive.org/details/{r['identifier']}", credit="Internet Archive")
+
+
+def iav(query, n):  # Internet Archive films: Prelinger (public domain) and FedFlix (US government works)
+    d = get(q("https://archive.org/advancedsearch.php", q=f"({query}) AND mediatype:movies AND collection:(prelinger OR fedflix)",
+              **{"fl[]": ["identifier", "title", "year", "licenseurl"]}, rows=n, output="json"))
+    for r in d["response"]["docs"]:
+        yield dict(id=r["identifier"], title=f"{r.get('title', '')} ({r.get('year', '')})",
+                   license=r.get("licenseurl") or "publicdomain-us-gov (check credits)", image="", media="video",
+                   page=f"https://archive.org/details/{r['identifier']}", credit="Internet Archive")
+
+
+def cleveland(query, n):  # Cleveland Museum of Art Open Access, no key
+    for r in get(q("https://openaccess-api.clevelandart.org/api/artworks/", q=query, cc0=1, has_image=1, limit=n))["data"]:
+        yield dict(id=str(r["id"]), title=f"{r['title']} ({r.get('creation_date', '')})", license="cc-0",
+                   image=r["images"]["web"]["url"], page=r["url"], credit="Cleveland Museum of Art")
 
 
 def sourcelibrary(query, n):
@@ -173,13 +192,30 @@ if __name__ == "__main__":
     src, query = a[1], a[2]
     n = int(a[a.index("--limit") + 1]) if "--limit" in a else 10
     dest = a[a.index("--download") + 1] if "--download" in a else None
-    for r in globals()[src](query, n):
-        r["source"] = src
-        ok = is_free(r["license"])
-        line = f"{'FREE' if ok else 'skip'} | {r['license']} | {r['title'][:90]} | {r['page']}"
-        if dest and ok and r.get("image") and r.get("media", "image") == "image":
-            line += " -> " + download(r, dest)
-        print(line)
+    def run(s):  # one source -> list of output lines; a dead source or missing key never stops the others
+        try:
+            out = []
+            for r in globals()[s](query, n):
+                r["source"] = s
+                ok = is_free(r["license"])
+                line = f"{s:13} {'FREE' if ok else 'skip'} | {r['license']} | {r['title'][:90]} | {r['page']}"
+                if dest and ok and r.get("image") and r.get("media", "image") == "image":
+                    line += " -> " + download(r, dest)
+                out.append(line)
+            return out
+        except KeyError as e:
+            return [f"{s:13} no key {e} in .env"]
+        except Exception as e:
+            return [f"{s:13} error: {type(e).__name__}: {e}"]
+
+    if src == "all":
+        from concurrent.futures import ThreadPoolExecutor
+        with ThreadPoolExecutor(len(SOURCES)) as pool:
+            for lines in pool.map(run, SOURCES):
+                if lines:
+                    print("\n".join(lines))
+    else:
+        print("\n".join(run(src)))
 
 
 def _selftest():

@@ -8,9 +8,9 @@
 | **Science History Institute** (digital.sciencehistory.org; archives.sciencehistory.org — только описи, без сканов) | Химия, лаборатории, приборы, реклама, фото, рукописи | Через сайт; фильтр «Copyright Free Only». Машинный доступ описан на странице About | Брать только «Public Domain Mark» и «No Known Copyright». Институт прямо пишет, что не даёт разрешений и проверка прав на пользователе |
 | **Source Library** (sourcelibrary.org) | 71 тыс. старых книг, 252 тыс. иллюстраций, ИИ-переводы на английский | JSON API: `/api/search?q=...`, `/api/books/ID/quote?page=N`; описание в `/llms.txt`. Анонимно — дневной лимит | Оригиналы — public domain. **Их переводы и транскрипции — CC BY-NC-SA 4.0**: короткие цитаты в коммерческой работе разрешены, озвучивать книгу целиком их переводом нельзя. Массовая выгрузка и обучение моделей — платно. Использовать как поиск и проверку, а для сценария брать перевод в public domain или делать свой с оригинала |
 
-**Ключи (01.12.2026, в `.env`):** `DATAGOV_API_KEY` (api.data.gov → Smithsonian Open Access, CC0), `EUROPEANA_API_KEY`, `BHL_API_KEY`. Источники `si`, `europeana`, `bhl` в `scripts/archives.py`. Без ключа работают: wellcome, met, nasa, ia, commons, sourcelibrary, shi.
+**Ключи (01.12.2026, в `.env`):** `DATAGOV_API_KEY` (api.data.gov → Smithsonian Open Access, CC0), `EUROPEANA_API_KEY`, `BHL_API_KEY`. Источники `si`, `europeana`, `bhl` в `scripts/archives.py`. Без ключа работают: wellcome, met, cleveland, nasa, ia, iav (кинохроника Prelinger и FedFlix), commons, sourcelibrary, shi. Art Institute of Chicago и Openverse закрыты Cloudflare (03.12.2026). Если ключа нет в `.env`, режим `all` пишет об этом в строке источника и продолжает поиск по остальным.
 
-**Доступ — через API, не через браузер** (решение владельца 01.12.2026): `python3 scripts/archives.py search <wellcome|met|nasa|ia|commons|sourcelibrary|shi> "<запрос>" [--download DIR]` — фильтрует лицензии и пишет `.json` с источником. Браузер — только для сайтов без API (loc.gov: API за Cloudflare; lindahall.org, computerhistory.org, library.si.edu), и каждую открытую вкладку агент (и Hermes, и субагенты) закрывает сам.
+**Доступ — через API, не через браузер** (решение владельца 01.12.2026): `python3 scripts/archives.py search <all|источник> "<запрос>" [--download DIR]` (`all` опрашивает все 12 источников параллельно, около 5 с) — фильтрует лицензии и пишет `.json` с источником. Браузер — только для сайтов без API (loc.gov: API за Cloudflare; lindahall.org, computerhistory.org, library.si.edu), и каждую открытую вкладку агент (и Hermes, и субагенты) закрывает сам.
 
 Правило: к каждому исходнику записывать ссылку, лицензию и автора в `01_sources/` проекта на Диске, а в описание ролика добавлять строку «Images: Wellcome Collection (PDM / CC BY)».
 
@@ -50,6 +50,7 @@
 `scripts/archives.py`: поиск и скачивание только свободных единиц. К каждой картинке рядом кладётся `.json` с источником, лицензией и ссылкой.
 
 ```bash
+python3 scripts/archives.py search all "water pump" --limit 5          # обзор по всем архивам
 python3 scripts/archives.py search wellcome "water pump" --limit 10 --download work/research/archives/<тема>
 python3 scripts/archives.py harvest-shi   # один раз: выгрузка Science History в work/research/archives/shi.jsonl
 ```
