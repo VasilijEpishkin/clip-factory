@@ -33,3 +33,6 @@ remotion/out/
 .playwright-mcp/
 .serena/
 agent-tool-stack/
+models/
+_archive/
+CLAUDE.local.md

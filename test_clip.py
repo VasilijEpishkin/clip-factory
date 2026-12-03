@@ -3,6 +3,25 @@ from clip import validate, crop_x, caption_events, x_expr, ass_time
 WORDS = [{"w": f"w{i}", "s": i * 0.5, "e": i * 0.5 + 0.4} for i in range(400)]  # 0..200 s
 
 
+def test_qa_returns_failure_and_writes_report_for_missing_clip(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+
+    import clip
+
+    monkeypatch.setattr(clip, "ROOT", tmp_path)
+    # No video is opened for a missing clip.
+    monkeypatch.setattr(clip, "face_detector", lambda: SimpleNamespace(close=lambda: None))
+    work = tmp_path / "work" / "missing"
+    work.mkdir(parents=True)
+    clip.save(work / "transcript.json", {"segments": []})
+    clip.save(work / "highlights.json", {"clips": [{"start": 0, "end": 22}]})
+
+    assert clip.main(["qa", "missing"]) == 1
+    assert clip.load(tmp_path / "out" / "missing" / "qa.json") == [
+        {"clip": 1, "ok": False, "error": "missing"},
+    ]
+
+
 def test_validate_snaps_to_word_boundaries():
     [c] = validate([{"start": 10.6, "end": 40.3}], WORDS)
     assert (c["start"], c["end"]) == (10.5, 40.4)

@@ -2,7 +2,7 @@
 
 **Срез:** 11.11.2026. Проверены 7 открытых upstream репозиториев и их README. Ни один инструмент здесь не устанавливался, не запускался и не проверялся на совместимость с Clip Factory. Это **исследовательский каталог**, не список обязательных зависимостей.
 
-[Карточки для агентов (JSON)](../studio-addons/research-comfyui-extensions-2026.json) · [Конкурс Open Source Higgsfield — 16 проектов](open-source-higgsfield-lab.md) · [Общая карта для агентов](AGENT_HANDBOOK.md)
+[Карточки в реестре](../../catalog/tools.json) · [Конкурс Open Source Higgsfield — 16 проектов](open-source-higgsfield-lab.md) · [Общая карта для агентов](../AGENT_HANDBOOK.md)
 
 ## Решение о включении
 
@@ -168,7 +168,7 @@ git clone https://github.com/NickPittas/ComfyUI_CameraAngleSelector.git
 2. Определить уникальную **задачу**, вход и выход. Если инструмент уже полностью перекрыт существующим, записать как **альтернативу**, а не устанавливать вторую копию.
 3. Присвоить решение: **принять как полезный**, **условно для узкой задачи**, **отложить до подтверждения** или **не добавлять**.
 4. Для принятого инструмента заполнить русскую карточку в JSON: ссылка, назначение, вход, выход, установка, зависимости, ограничения, пересечения, решение и статус теста.
-5. Добавить ссылку в этот справочник и [AGENT_HANDBOOK.md](AGENT_HANDBOOK.md). Предыдущие 16 инструментов остаются в [Open Source Higgsfield](open-source-higgsfield-lab.md).
+5. Добавить ссылку в этот справочник и [catalog/tools.json](../../catalog/tools.json). Предыдущие 16 инструментов остаются в [Open Source Higgsfield](open-source-higgsfield-lab.md).
 6. Не менять `pyproject.toml`, npm lock, `agent-stack/sources.json` и ComfyUI custom nodes без отдельной задачи. **Каталог ≠ установленный инструмент.**
 7. Для любого installed/working статуса требуется запуск и воспроизводимый результат, а не только изучение README.
 

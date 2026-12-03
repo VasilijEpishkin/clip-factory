@@ -6,10 +6,12 @@ Steps (files on disk between them, all under work/<id>/ and out/<id>/):
   transcribe ID       -> work/ID/transcript.json   (faster-whisper, word timestamps)
   highlights ID       -> work/ID/highlights.json   (LLM: hermes/codex profile if CLIP_HERMES_HOME, else claude -p)
   edit ID             -> out/ID/clip_N.mp4 (+ .ass)  (cut + 9:16 face reframe + burned captions)
+  export INPUT OUTPUT --preset koni-4k60   (export an assembled timeline to 4K60)
   qa ID               -> out/ID/qa.json (+ 2 PNG frames per clip)
 """
 import argparse, json, os, re, shutil, statistics, subprocess, sys, time
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parent
 NODE = Path.home() / ".nvm/versions/node/v22.23.2/bin/node"
@@ -595,6 +597,47 @@ def edit(a):
     save(out / "edit.json", plans)
 
 
+def export_video(a):
+    if not a.input.is_file():
+        raise SystemExit(f"Input file not found: {a.input}")
+    if a.output.exists() or a.output.is_symlink():
+        raise SystemExit(f"Output already exists: {a.output}")
+    streams = probe(a.input)["streams"]
+    video = next((s for s in streams if s["codec_type"] == "video" and
+                  not s.get("disposition", {}).get("attached_pic")), None)
+    if video is None:
+        raise SystemExit("Input has no video stream")
+    rotation = next((d["rotation"] for d in video.get("side_data_list", []) if "rotation" in d), 0)
+    portrait = video["height"] > video["width"]
+    if abs(rotation) % 180 == 90:
+        portrait = not portrait
+    width, height = (2160, 3840) if portrait else (3840, 2160)
+
+    transfer = video.get("color_transfer")
+    hdr = transfer in {"arib-std-b67", "smpte2084"}
+    color = []
+    for field, flag, default in (
+        ("color_transfer", "-color_trc", "bt709"),
+        ("color_primaries", "-color_primaries", "bt2020" if hdr else "bt709"),
+        ("color_space", "-colorspace", "bt2020nc" if hdr else "bt709"),
+        ("color_range", "-color_range", "tv"),
+    ):
+        value = video.get(field)
+        color.extend([flag, default if value in {None, "unknown", "unspecified"} else value])
+
+    filters = (f"fps=60,scale={width}:{height}:force_original_aspect_ratio=decrease:"
+               f"force_divisible_by=2:flags=lanczos,pad={width}:{height}:(ow-iw)/2:(oh-ih)/2,setsar=1")
+    with TemporaryDirectory(prefix=".clip-export-", dir=a.output.parent) as directory:
+        output = Path(directory) / a.output.name
+        subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-n", "-i", str(a.input.resolve()),
+                        "-map", f"0:{video['index']}", "-map", "0:a?", "-vf", filters,
+                        "-c:v", "libx265", "-preset", "fast", "-crf", "18", "-x265-params", "pools=4:log-level=error",
+                        "-pix_fmt", "yuv420p10le" if hdr else "yuv420p", *color, "-tag:v", "hvc1",
+                        "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", str(output.resolve())], check=True)
+        # Publish the completed encode without overwriting a concurrent export.
+        os.link(output, a.output)
+
+
 # ---------------- qa ----------------
 def mean_volume(path):
     r = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(path), "-af", "volumedetect", "-vn", "-f", "null", "-"],
@@ -607,10 +650,14 @@ def qa(a):
     import cv2
     out = odir(a.id); words = all_words(load(wdir(a.id) / "transcript.json"))
     hl = load(wdir(a.id) / "highlights.json")["clips"]
+    out.mkdir(parents=True, exist_ok=True)
     det, report = face_detector(), []
     for n, c in enumerate(hl, 1):
         p = out / f"clip_{n}.mp4"
-        if not p.exists(): report.append({"clip": n, "ok": False, "error": "missing"}); continue
+        if not p.exists():
+            report.append({"clip": n, "ok": False, "error": "missing"})
+            print(f"clip_{n}: FAIL missing")
+            continue
         info = probe(p); st = info["streams"]
         v = next((s for s in st if s["codec_type"] == "video"), {})
         dur = float(info["format"]["duration"])
@@ -642,6 +689,9 @@ def qa(a):
         print(f"clip_{n}: {'PASS' if r['ok'] else 'FAIL'} {r['checks']}")
     det.close()
     save(out / "qa.json", report)
+    if not report:
+        print("FAIL: no clips to check")
+    return 0 if report and all(r["ok"] for r in report) else 1
 
 
 def main(argv=None):
@@ -661,9 +711,15 @@ def main(argv=None):
     p.add_argument("--no-speakers", dest="speakers", action="store_false", help="no active-speaker crop in two-shots")
     p.add_argument("--stack", action="store_true", help="stack both speakers when both talk in a two-shot")
     p.set_defaults(f=edit)
+    p = sp.add_parser("export", help="encode an assembled timeline as a 4K60 master")
+    p.add_argument("input", type=Path)
+    p.add_argument("output", type=Path)
+    p.add_argument("--preset", choices=["koni-4k60"], required=True)
+    p.set_defaults(f=export_video)
     p = sp.add_parser("qa"); p.add_argument("id"); p.set_defaults(f=qa)
-    a = ap.parse_args(argv); a.f(a)
+    a = ap.parse_args(argv)
+    return a.f(a)
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

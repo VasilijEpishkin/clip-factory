@@ -65,6 +65,10 @@ def main():
                 if link.exists() or link.is_symlink():
                     if link.is_symlink() and link.resolve() == skill.resolve():
                         continue
+                    # a working link to the same skill kept elsewhere on purpose (earshot lives in vendor/ for pyproject.toml)
+                    if link.is_symlink() and link.resolve().name == skill.name and (link.resolve() / "SKILL.md").is_file():
+                        print(f"Kept {link.name} -> {os.readlink(link)}")
+                        continue
                     raise SystemExit(f"Refusing to replace existing skill path: {link}")
                 links.append((link, skill))
 
